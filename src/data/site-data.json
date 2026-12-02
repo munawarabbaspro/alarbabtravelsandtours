@@ -247,6 +247,7 @@
      "Personal Bank Statement (last 6 months) and Account Maintenance Certificate",
      "Proof of Occupation (Employment letter, business ownership proof, or student ID)",
      "Income Tax Returns (FBR) for the last 2 years",
+     "NADRA Family Registration Certificate (FRC) in English, with apostille",
      "Polio Vaccination Certificate (if applicable/requested)",
      "Cover Letter detailing the trip",
      "Visa Fee: 90 EUR (Payable in PKR at current embassy rate)"
@@ -278,6 +279,26 @@
       "The embassy states that it and BLS-Intiana have no official WhatsApp or mobile number for contacting applicants, and warns against anyone asking for money to book an appointment (notice written for 2026/27 study-visa applicants).",
       "Embassy of Italy, Islamabad: notice of 29 May 2026",
       "https://ambislamabad.esteri.it/en/?p=3034"
+     ],
+     [
+      "The tourist checklist asks for a Family Registration Certificate issued in English by NADRA and bearing an apostille.",
+      "Embassy of Italy, Islamabad: Schengen tourist visa checklist (June 2026)",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME15_Visto-C-Turismo-familiari-amici_ENG.pdf"
+     ],
+     [
+      "Documents issued by Pakistani authorities must bear an apostille, and documents must be in English or come with a certified Italian translation.",
+      "Embassy of Italy, Islamabad: Schengen tourist visa checklist (June 2026)",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME15_Visto-C-Turismo-familiari-amici_ENG.pdf"
+     ],
+     [
+      "Bank statements must show the last six months and be signed and stamped by the bank. Fixed deposit accounts are not accepted.",
+      "Embassy of Italy, Islamabad: Schengen tourist visa checklist (June 2026)",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME15_Visto-C-Turismo-familiari-amici_ENG.pdf"
+     ],
+     [
+      "Employees are asked for three months of salary slips, the employment contract, a leave letter from the employer and income tax returns for the last three years.",
+      "Embassy of Italy, Islamabad: Schengen tourist visa checklist (June 2026)",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME15_Visto-C-Turismo-familiari-amici_ENG.pdf"
      ]
     ],
     "faq_extra": [
@@ -288,6 +309,10 @@
      [
       "Can someone sell me an Italy visa appointment?",
       "Be careful. The Embassy of Italy says it and BLS-Intiana have no official WhatsApp or mobile number for applicants, and it warns against anyone asking for money to book an appointment. We prepare your file and help you book through the official system; we do not sell appointment slots."
+     ],
+     [
+      "Does Italy need an apostille on the FRC?",
+      "Yes. The Embassy of Italy's tourist visa checklist (June 2026) asks for a NADRA Family Registration Certificate in English bearing an apostille, and says documents issued by Pakistani authorities must be apostilled."
      ]
     ]
    },
@@ -660,7 +685,7 @@
     "title": "Greece Visa Consultant in Islamabad — Schengen Visa Expert",
     "description": "Secure your Greece Schengen visa from Pakistan. Expert documentation for tourist & business visas.",
     "keywords": "Greece visa consultant Islamabad, Greece visit visa Pakistan, Athens visa from ISB, Greece Schengen visa requirements, apply Greece visa Islamabad 2026, Greek embassy visa Pakistan",
-    "intro": "From the Acropolis to the stunning Aegean islands, Greece is a dream destination for Pakistani travelers. AL ARBAB TRAVEL AND TOURS assists in preparing your Greece Schengen visa file for your appointment at the Greek Consular Office in Islamabad, ensuring every document — from financial proofs to hotel confirmations — is in perfect order for maximum approval chances.",
+    "intro": "From the Acropolis to the stunning Aegean islands, Greece is a dream destination for Pakistani travelers. AL ARBAB TRAVEL AND TOURS assists in preparing your Greece Schengen visa file for your appointment at the Greece Visa Application Centre in Islamabad or Lahore, and checks every document, from financial proofs to hotel confirmations, before you submit.",
     "docs": [
      "Original Passport (valid 6 months, 2 blank pages)",
      "Greece Schengen Visa Application Form",
@@ -683,9 +708,19 @@
     "image": "https://images.unsplash.com/photo-1503152394-c571994fd383?auto=format&fit=crop&q=80&w=800",
     "facts": [
      [
-      "To apply for a Schengen visa at the Greek Consular Office in Islamabad you book an appointment on the embassy's scheduling site, print the confirmation and bring it on the day.",
-      "Embassy of Greece in Islamabad: General Schengen visa requirements",
-      "https://www.mfa.gr/missionsabroad/en/pakistan-en/visas/general-schengen-visa-requirements.html"
+      "From 15 June 2026, appointments for Greece visa applications are booked online on the GVCW site (pk-gr.gvcworld.eu).",
+      "Embassy of Greece in Islamabad: Visa appointments announcement (12 Jun 2026)",
+      "https://www.mfa.gr/missionsabroad/en/pakistan-en/news/announcement--visa-appointments.html"
+     ],
+     [
+      "Applications are submitted at the Visa Application Centres in Islamabad and Lahore.",
+      "Embassy of Greece in Islamabad: Visa appointments announcement (12 Jun 2026)",
+      "https://www.mfa.gr/missionsabroad/en/pakistan-en/news/announcement--visa-appointments.html"
+     ],
+     [
+      "The embassy says requests for urgent appointments, or for appointments by any means other than the online procedure, are not accepted.",
+      "Embassy of Greece in Islamabad: Visa appointments announcement (12 Jun 2026)",
+      "https://www.mfa.gr/missionsabroad/en/pakistan-en/news/announcement--visa-appointments.html"
      ],
      [
       "The passport must have at least two blank pages, have been issued within the previous ten years, and be valid at least three months after you leave the Schengen area.",
@@ -716,7 +751,7 @@
     "faq_extra": [
      [
       "Where do I apply for a Greece visa in Pakistan?",
-      "At the Greek Consular Office in Islamabad, by appointment. The embassy says you book the appointment on its scheduling site, print the confirmation and bring it with you. We prepare the file before your appointment."
+      "At the Greece Visa Application Centre in Islamabad or Lahore. Since 15 June 2026 the Embassy of Greece says appointments are booked online on the GVCW site, and requests made by any other means are not accepted. We prepare the file before your appointment."
      ],
      [
       "Can I apply for a Greece visa if I will spend more days in Italy?",
@@ -824,7 +859,7 @@
      "Bank Statement (Last 6 months, signed and stamped)",
      "Account Maintenance Certificate",
      "NTN & Tax Returns (Last 2 years)",
-     "NADRA Family Registration Certificate (FRC)",
+     "NADRA Family Registration Certificate (FRC) in English",
      "Cover Letter with detailed itinerary",
      "Visa Fee: 90 EUR (Payable in PKR at current embassy rate)"
     ],
@@ -845,12 +880,36 @@
       "Applications are handled by the external provider VFS Global in Islamabad; you contact VFS to make an appointment.",
       "Embassy of Sweden in Islamabad: visa applications in Islamabad (7 Jul 2025)",
       "https://www.swedenabroad.se/en/embassies/pakistan-islamabad/current/news/if-you-need-to-apply-for-a-visa-you-can-now-do-so-in-islamabad/"
+     ],
+     [
+      "The checklist asks every applicant for a Family Registration Certificate (FRC) issued in English by NADRA.",
+      "Sweden visa checklist for Pakistan, tourism and family visits (VFS Global)",
+      "https://www.vfsglobal.com/one-pager/sweden/pakistan/english/pdf/Tourism-or-Visiting-Family-and-Friends-for-Pakistan.pdf"
+     ],
+     [
+      "Bank statements must show the last six months, signed and stamped by the bank, with the NTN certificate and FBR acknowledgement of tax returns for the last two fiscal years.",
+      "Sweden visa checklist for Pakistan, tourism and family visits (VFS Global)",
+      "https://www.vfsglobal.com/one-pager/sweden/pakistan/english/pdf/Tourism-or-Visiting-Family-and-Friends-for-Pakistan.pdf"
+     ],
+     [
+      "Medical insurance must cover the whole Schengen area and the whole period of stay.",
+      "Sweden visa checklist for Pakistan, tourism and family visits (VFS Global)",
+      "https://www.vfsglobal.com/one-pager/sweden/pakistan/english/pdf/Tourism-or-Visiting-Family-and-Friends-for-Pakistan.pdf"
+     ],
+     [
+      "Employees are asked for three months of pay slips, the employment contract and a leave letter; government employees need an NOC; business owners a company registration certificate.",
+      "Sweden visa checklist for Pakistan, tourism and family visits (VFS Global)",
+      "https://www.vfsglobal.com/one-pager/sweden/pakistan/english/pdf/Tourism-or-Visiting-Family-and-Friends-for-Pakistan.pdf"
      ]
     ],
     "faq_extra": [
      [
       "Can I apply for a Sweden visit visa in Pakistan?",
       "Yes. Since 7 July 2025 Pakistani citizens and residents can apply in Islamabad for visits of up to 90 days, through VFS Global, according to the Embassy of Sweden."
+     ],
+     [
+      "Does Sweden ask for the NADRA FRC in English?",
+      "Yes. The Sweden visa checklist for Pakistan asks every applicant for a Family Registration Certificate issued in English by NADRA. Copies of previous passports and your CNIC are also listed."
      ]
     ]
    },
@@ -4014,7 +4073,7 @@
     },
     {
      "title": "Appointment",
-     "desc": "We secure an early appointment at VFS/BLS/Gerry's."
+     "desc": "We help you book the appointment through the official booking system of the embassy or visa centre."
     },
     {
      "title": "Submission",

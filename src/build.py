@@ -493,6 +493,10 @@ OFFICIAL["maldives"] = [("Maldives Immigration: tourist visa", "https://immigrat
 OFFICIAL["ireland"] = [("Irish Immigration Service (official)", "https://www.irishimmigration.ie/")]
 OFFICIAL["qatar"] = [("Visit Qatar: visas and visa check", "https://www.visitqatar.com/intl-en/practical-info/visas"), ("Hayya platform (official)", "https://www.hayya.qa/")]
 OFFICIAL["oman"].append(("Oman Ministry of Foreign Affairs: entry visas", "https://www.fm.gov.om/en/visitors/entry-visas/"))
+OFFICIAL.setdefault("greece", []).append(("Embassy of Greece in Islamabad: Visa appointments announcement (12 Jun 2026)", "https://www.mfa.gr/missionsabroad/en/pakistan-en/news/announcement--visa-appointments.html"))
+OFFICIAL.setdefault("italy", []).append(("Embassy of Italy, Islamabad: Schengen tourist visa checklist (June 2026)", "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME15_Visto-C-Turismo-familiari-amici_ENG.pdf"))
+OFFICIAL.setdefault("sweden", []).extend([("Embassy of Sweden in Islamabad: visa applications in Islamabad (7 Jul 2025)", "https://www.swedenabroad.se/en/embassies/pakistan-islamabad/current/news/if-you-need-to-apply-for-a-visa-you-can-now-do-so-in-islamabad/"),
+                                          ("Sweden visa checklist for Pakistan, tourism and family visits (VFS Global)", "https://www.vfsglobal.com/one-pager/sweden/pakistan/english/pdf/Tourism-or-Visiting-Family-and-Friends-for-Pakistan.pdf")])
 REGION_OFFICIAL = {
  "united-kingdom": [("UK Standard Visitor visa (GOV.UK)", "https://www.gov.uk/standard-visitor")],
  "united-states": [("US visitor visas (travel.state.gov)", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"), ("DS-160 online form (CEAC)", "https://ceac.state.gov/genniv/")],
@@ -508,7 +512,7 @@ REFUSAL = [("Weak financial proof", "Bank statements with sudden large deposits,
 APPOINTMENT_CENTRES = [("United Kingdom", "VFS Global (UK Visa Application Centre)", "/countries/united-kingdom"),
                        ("United States", "CGI Federal fee & appointment; interview at US Embassy Islamabad or Consulate Karachi", "/countries/united-states"),
                        ("Spain", "BLS International", "/countries/schengen/spain"), ("Netherlands", "VFS Global", "/countries/schengen/netherlands"),
-                       ("Sweden", "VFS Global", "/countries/schengen/sweden"), ("Greece", "Greek Consular Office, Islamabad (appointment on the embassy's scheduling site)", "/countries/schengen/greece"),
+                       ("Sweden", "VFS Global", "/countries/schengen/sweden"), ("Greece", "Greece Visa Application Centre (GVCW), Islamabad or Lahore; online appointment", "/countries/schengen/greece"),
                        ("France", "France-Visas form, then TLScontact appointment (from 16 Nov 2026); submission at the Embassy in Islamabad", "/countries/schengen/france"),
                        ("Germany", "Online waiting list of the German Embassy Islamabad / Consulate General Karachi", "/countries/schengen/germany"),
                        ("Italy", "BLS-Intiana centre for your consular area", "/countries/schengen/italy"),
@@ -539,7 +543,7 @@ INCLUDED = ["End-to-end documentation & embassy support", "Personalized visa pat
             "Form filling & application review", "Embassy appointment booking", "Interview preparation & coaching", "Real-time application tracking"]
 PROCESS = [("Consultation", "We review your profile and select the best embassy based on your itinerary."),
            ("Documentation", "We compile your cover letter, financial proofs, and bookings."),
-           ("Appointment", "We secure an early appointment at VFS / BLS / Gerry's."),
+           ("Appointment", "We help you book the appointment through the official booking system of the embassy or visa centre."),
            ("Submission", "You submit the file and biometrics at the center.")]
 FAQ_GENERAL = [(f["q"], f["a"]) for f in DATA["faqSchengenGeneral"]]
 FAQ_AIR = [(f["q"], f["a"]) for f in DATA["faqAir"]]
@@ -1382,6 +1386,9 @@ VISA_UPDATES = [
  ("2026-05-25", "Sri Lanka", "/countries/south-asia/sri-lanka", "Sri Lanka tourist ETA free for Pakistanis for 30 days",
   "From 25 May 2026 Pakistan is one of 40 countries whose nationals get the 30-day tourist ETA free of charge. The ETA is still required before arrival.",
   "Sri Lanka ETA (official)", "https://www.eta.gov.lk/slvisa/"),
+ ("2026-06-12", "Greece", "/countries/schengen/greece", "Greece visa appointments are booked on the GVCW site from 15 June 2026",
+  "The Embassy of Greece says applications are submitted at the Visa Application Centres in Islamabad and Lahore, and appointments asked for by other means are not accepted.",
+  "Embassy of Greece in Islamabad", "https://www.mfa.gr/missionsabroad/en/pakistan-en/news/announcement--visa-appointments.html"),
  ("2026-03-24", "Norway", "/countries/schengen/norway", "Norway resumes visa services in Pakistan",
   "Visitor visa applications are again submitted through VFS Global / Gerry's in Islamabad, Lahore and Karachi; the Norwegian Embassy in Abu Dhabi decides.",
   "Embassy of Norway in Islamabad", "https://www.norway.no/en/pakistan/norway-pakistan/news-events/resuming-visa-operations-in-pakistan-24.03.2026/"),
@@ -3072,12 +3079,37 @@ def build_countries_hub():
          f"Asian visit visa processing first, then file preparation for Schengen, UK, USA, Canada and Australia: documents and requirements in {len(COUNTRIES)} country guides.",
          body, ld, "visa destinations pakistan, visa requirements for pakistanis, visa consultant islamabad", priority="0.9")
 
+# ---- prompt 06: Schengen hub. Every fact comes from the country guides or the checklists linked here.
+SCH_FAQS = [
+ ("Which Schengen country should I apply to from Pakistan?", "The country where you will spend the most nights. If that is hard to determine, the country you enter first. You cannot choose an embassy because it seems easier."),
+ ("Does the NADRA FRC have to be in English for a Schengen visa?", "The Sweden and Italy checklists for Pakistan ask for a Family Registration Certificate issued in English by NADRA. Italy also asks for an apostille on it. Check the checklist of your own embassy."),
+ ("Can I apply for a Sweden visa in Islamabad?", "Yes. Since 7 July 2025 Pakistani citizens and residents of Pakistan can apply in Islamabad, through VFS Global, for visits of up to 90 days."),
+ ("Where do I apply for a Greece visa in Pakistan?", "At the Visa Application Centre in Islamabad or Lahore. From 15 June 2026 the Embassy of Greece says appointments are booked online on the GVCW site."),
+ ("Can an agent get me a faster Schengen appointment?", "Be careful with anyone who sells appointments. The German missions say waiting-list registration is free, and the Greek embassy accepts appointments only through the online procedure. We prepare your file and guide you through the official system."),
+]
+def schengen_hub_extra():
+    cs = [c for c in by_rank(BY_REGION["schengen"]) if c.get("facts")]
+    notes = "".join(f'<li><span><b><a class="il" href="{c["url"]}">{e(c["name"])}</a>:</b> {e(c["facts"][0][0])}<br><a class="link" href="{c["facts"][0][2]}" target="_blank" rel="noopener nofollow">Source: {e(c["facts"][0][1])} ↗</a></span></li>' for c in cs)
+    return (
+     '<div class="block" id="frc"><h2>NADRA FRC for a Schengen visa</h2><p>The Family Registration Certificate (FRC) shows your family members. The Sweden checklist asks every applicant for an FRC issued in English by NADRA. '
+     'The Italy tourist checklist asks for the same certificate with an apostille, and says documents issued by Pakistani authorities must be apostilled. For a dependant travelling with another applicant, if the FRC cannot prove the relationship, both checklists ask for other civil status records.</p>'
+     '<ul class="srcs"><li><a href="https://www.vfsglobal.com/one-pager/sweden/pakistan/english/pdf/Tourism-or-Visiting-Family-and-Friends-for-Pakistan.pdf" target="_blank" rel="noopener nofollow">Sweden visa checklist for Pakistan, tourism and family visits (VFS Global) ↗</a></li><li><a href="https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME15_Visto-C-Turismo-familiari-amici_ENG.pdf" target="_blank" rel="noopener nofollow">Embassy of Italy, Islamabad: Schengen tourist visa checklist (June 2026) ↗</a></li></ul>'
+     '<p style="margin-top:10px">See <a class="il" href="/guides/visa-documents-explained">visa documents explained</a> for each paper.</p></div>'
+     '<div class="block" id="insurance"><h2>Travel insurance for a Schengen visa</h2><ul class="checks"><li>Minimum cover of €30,000 for emergency treatment, hospital and repatriation</li><li>Valid in the whole Schengen area, not only one country</li><li>Valid for the whole period of your stay</li></ul>'
+     '<p style="margin-top:10px">Details and the list of Pakistani insurers: <a class="il" href="/guides/schengen-travel-insurance-from-pakistan">Schengen travel insurance from Pakistan</a>. We can arrange the policy: <a class="il" href="/travel-insurance">travel insurance</a>.</p></div>'
+     '<div class="block" id="money"><h2>Money and work documents by profile</h2><ul class="checks"><li><b>Everyone:</b> six months of bank statements, signed and stamped by the bank, with NTN and FBR tax returns</li><li><b>Employees:</b> three months of salary slips, the contract and a leave letter from the employer</li>'
+     '<li><b>Business owners:</b> company registration certificate</li><li><b>Government employees:</b> an NOC with the dates of the visit</li><li><b>Retired:</b> six months of pension statements</li><li><b>Students:</b> proof of enrolment and student card</li></ul>'
+     '<p class="note" style="margin-top:12px">From the Sweden and Italy checklists for Pakistan (sources above). Other embassies can ask for more, so check your country page.</p></div>'
+     '<div class="block" id="appointments"><h2>How Schengen appointments work in Pakistan</h2><p>There is no single Schengen appointment system. Some countries use a visa centre (VFS Global, BLS, GVCW, TLScontact), some use a waiting list or a random draw, and some take applications only at the embassy. '
+     'Pick the country first, from your nights, then use that country&#39;s own system.</p><p style="margin-top:10px">More help: <a class="il" href="/guides/visa-appointment-booking-pakistan">visa appointment booking</a> and <a class="il" href="/guides/schengen-visa-requirements-from-pakistan">Schengen requirements with all 29 countries compared</a>.</p></div>'
+     f'<div class="block" id="notes"><h2>Country notes: where and how to apply</h2><ul class="checks">{notes}</ul><p class="note" style="margin-top:12px">Rules change, so open the source before you apply. The embassy makes the final decision.</p></div>')
+
 def build_region(r):
     url = f"/countries/{r['slug']}"
     cs = by_rank(BY_REGION.get(r["slug"], []))
     vt = "".join(f'<a class="vt" href="{url}/visa/{v["slug"]}"><h3>{e(v["name"])}</h3><p>{e(v["heroText"])}</p><div class="meta"><span>⏱ {e(v["processingTime"])}</span></div><span class="go">View requirements &amp; fees →</span></a>' for v in r["visas"])
     reqs = "".join(f"<li>{e(x)}</li>" for x in r["generalRequirements"])
-    faqs = [(f["q"], f["a"]) for f in r["faqs"]]
+    faqs = [(f["q"], f["a"]) for f in r["faqs"]] + (SCH_FAQS if r["slug"] == "schengen" else [])
     cb = f'<div class="block"><h2>Select your destination country</h2><p>We handle appointments and documentation for all {len(cs)} countries listed below.</p><div class="tiles" style="margin-top:14px">{"".join(tile(c) for c in cs)}</div></div>' if cs else ""
     fb = f'<div class="block"><h2>{e(r["name"])} visa FAQs</h2>{faq_html(faqs)}</div>' if faqs else ""
     main = f'''<div class="stack">
@@ -3087,6 +3119,7 @@ def build_region(r):
 <div class="block"><h2>Select your visa type</h2><div class="grid" style="margin-top:12px">{vt}</div></div>
 <div class="block"><h2>General requirements</h2><ul class="docs">{reqs}</ul></div>
 <div class="block"><h2>Application process</h2><ol class="steps">{steps_html([(s["title"], s["desc"]) for s in r["stepByStep"]])}</ol></div>
+{schengen_hub_extra() if r["slug"] == "schengen" else ""}
 {region_guides_block(r)}
 {fb}
 {"" if r["slug"] not in REGION_OFFICIAL else '<div class="block"><h2>Official sources</h2><ul class="srcs">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener nofollow">{e(n)} ↗</a></li>' for n, u in REGION_OFFICIAL[r["slug"]]) + "</ul></div>"}
