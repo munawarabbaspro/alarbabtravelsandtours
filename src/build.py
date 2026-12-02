@@ -497,6 +497,8 @@ OFFICIAL.setdefault("greece", []).append(("Embassy of Greece in Islamabad: Visa 
 OFFICIAL.setdefault("italy", []).append(("Embassy of Italy, Islamabad: Schengen tourist visa checklist (June 2026)", "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME15_Visto-C-Turismo-familiari-amici_ENG.pdf"))
 OFFICIAL.setdefault("sweden", []).extend([("Embassy of Sweden in Islamabad: visa applications in Islamabad (7 Jul 2025)", "https://www.swedenabroad.se/en/embassies/pakistan-islamabad/current/news/if-you-need-to-apply-for-a-visa-you-can-now-do-so-in-islamabad/"),
                                           ("Sweden visa checklist for Pakistan, tourism and family visits (VFS Global)", "https://www.vfsglobal.com/one-pager/sweden/pakistan/english/pdf/Tourism-or-Visiting-Family-and-Friends-for-Pakistan.pdf")])
+OFFICIAL.setdefault("portugal", []).extend([("Portugal visa information for Pakistan (VFS Global)", "https://www.vfsglobal.com/one-pager/portugal/pakistan/english/index.html"), ("Embassy of Portugal in Islamabad: tourism checklist", "https://www.vfsglobal.com/one-pager/portugal/pakistan/english/pdf/checklist_PT_schengen_tourism.pdf")])
+OFFICIAL.setdefault("jordan", []).append(("Ministry of Interior of Jordan: restricted and non-restricted countries", "https://moi.gov.jo/EN/Pages/Restricted_and_Non_Restricted_Countries_Nationalities"))
 REGION_OFFICIAL = {
  "united-kingdom": [("UK Standard Visitor visa (GOV.UK)", "https://www.gov.uk/standard-visitor")],
  "united-states": [("US visitor visas (travel.state.gov)", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"), ("DS-160 online form (CEAC)", "https://ceac.state.gov/genniv/")],
@@ -511,7 +513,7 @@ REFUSAL = [("Weak financial proof", "Bank statements with sudden large deposits,
            ("Weak cover letter", "No clear purpose of visit, itinerary or explanation of who pays for the trip.")]
 APPOINTMENT_CENTRES = [("United Kingdom", "VFS Global (UK Visa Application Centre)", "/countries/united-kingdom"),
                        ("United States", "CGI Federal fee & appointment; interview at US Embassy Islamabad or Consulate Karachi", "/countries/united-states"),
-                       ("Spain", "BLS International", "/countries/schengen/spain"), ("Netherlands", "VFS Global", "/countries/schengen/netherlands"),
+                       ("Spain", "BLS International", "/countries/schengen/spain"), ("Portugal", "VFS Global; apply in person", "/countries/schengen/portugal"), ("Netherlands", "VFS Global", "/countries/schengen/netherlands"),
                        ("Sweden", "VFS Global", "/countries/schengen/sweden"), ("Greece", "Greece Visa Application Centre (GVCW), Islamabad or Lahore; online appointment", "/countries/schengen/greece"),
                        ("France", "France-Visas form, then TLScontact appointment (from 16 Nov 2026); submission at the Embassy in Islamabad", "/countries/schengen/france"),
                        ("Germany", "Online waiting list of the German Embassy Islamabad / Consulate General Karachi", "/countries/schengen/germany"),
@@ -554,6 +556,15 @@ COUNTRY_PAA = {
 
 # priority Asian destinations: bespoke title/description, a "how we prepare your file" block, extra FAQs and sources (official facts only, no fees, no approval promises)
 COUNTRY_SEO = {
+ # prompt 08 (GSC 2-30 Nov 2026, positions 5-15)
+ "portugal": ("Portugal Visa from Pakistan 2026: How to Apply, Documents",
+              "Portugal visa for Pakistani passport: apply in person at least 15 days before travel, police certificate, English FRC and documents. Help in Islamabad."),
+ "jordan": ("Jordan Visa for Pakistani Passport 2026: Prior Approval",
+            "Jordan visa for Pakistanis: prior approval from the Ministry of Interior, documents checklist and file help in Blue Area, Islamabad. WhatsApp {PHONE_D}"),
+ "saudi-arabia": ("Saudi Visit Visa for Pakistani Passport 2026: Routes",
+                  "Saudi visa for Pakistanis: who can use the eVisa, family visit and Umrah routes, documents and file help in Islamabad. WhatsApp {PHONE_D}"),
+ "ecuador": ("Ecuador Visa for Pakistani Passport: Documents & File Help",
+             "Ecuador visa from Pakistan: documents checklist, how we prepare your file in Blue Area, Islamabad, and what to check first. WhatsApp {PHONE_D}"),
  # Competitor titles/descriptions (checked 19 Nov 2026) lead with the official route, the processing time and the forms; ours do the same, using only facts already on each page. No fees (policy).
  "thailand": ("Thailand e-Visa from Pakistan: Documents & Islamabad Help",
               "Thailand e-Visa for Pakistanis: apply on the official e-Visa portal, documents checklist and file help in Blue Area, Islamabad. Free check on WhatsApp {PHONE_D}"),
@@ -659,7 +670,7 @@ def proc_phrase(vv):
     return "processing typically takes " + p.lower().replace("typically ", "")
 
 ONLINE_ROUTE = {"sri-lanka": "Online ETA", "kenya": "Online ETA"}
-ROUTE_OVERRIDE = {"philippines": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
+ROUTE_OVERRIDE = {"jordan": "Embassy / visa centre", "portugal": "Embassy / visa centre", "philippines": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
                   "turkey": "E-visa or embassy", "azerbaijan": "E-visa or embassy",
                   "qatar": "Visa on arrival / e-visa",
                   "south-korea": "Embassy in person",   # Embassy of Korea in Pakistan: applicants must submit their own application in person
@@ -3201,8 +3212,14 @@ GUIDE_LINKS = [("/guides/visa-documents-explained", "Visa documents explained"),
                ("/guides/noc-letter-for-visa-pakistan", "NOC letter for a visa"), ("/guides/visa-cover-letter-pakistan", "Visa cover letter"),
                ("/guides/visa-interview-preparation-pakistan", "Visa interview preparation"), ("/guides/visa-appointment-booking-pakistan", "Visa appointment booking")]
 
+# prompt 08: cross links to the pages Google shows at positions 5-15
+P8 = {"pt": ("/countries/schengen/portugal", "Portugal visa for Pakistani passport"), "es": ("/countries/schengen/spain", "Spain visit visa from Pakistan"),
+      "it": ("/countries/schengen/italy", "Italy visa from Pakistan"), "jo": ("/countries/middle-east/jordan", "Jordan visa for Pakistanis"),
+      "sa": ("/countries/middle-east/saudi-arabia", "Saudi visit visa for Pakistanis"), "om": ("/countries/middle-east/oman", "Oman visa from Pakistan")}
+P8_LINKS = {"spain": "pt it", "italy": "pt es", "france": "pt es", "portugal": "es it", "greece": "it", "germany": "it pt", "jordan": "sa om", "saudi-arabia": "jo om",
+            "oman": "sa jo", "kuwait": "sa jo", "qatar": "sa om", "bahrain": "sa jo"}
 def related_links_for(c):
-    out = []
+    out = [P8[k] for k in P8_LINKS.get(c["slug"], "").split()]
     for pk_ in PACKAGES:
         if pk_.get("country", "").lower() == c["name"].lower() or c["slug"] in pk_["url"]:
             out.append((pk_["url"], f"{c['name']} holiday package")); break

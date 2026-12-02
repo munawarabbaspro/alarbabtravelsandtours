@@ -830,6 +830,7 @@
      "Employment Letter / Salary Slips / Business Registration",
      "NTN & Tax Returns (Last 2 years)",
      "NADRA Family Registration Certificate (FRC)",
+     "Police Character Certificate (applicants above 16)",
      "Detailed Travel Plan & Cover Letter",
      "Visa Fee: 90 EUR (Payable in PKR at current embassy rate)"
     ],
@@ -839,7 +840,58 @@
      "Algarve Beaches",
      "Sintra (Pena Palace)"
     ],
-    "image": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&q=80&w=800"
+    "image": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&q=80&w=800",
+    "facts": [
+     [
+      "Schengen applicants must apply at least 15 calendar days before the date of travel, and the embassy's processing time is a minimum of 15 calendar days.",
+      "Portugal visa information for Pakistan (VFS Global)",
+      "https://www.vfsglobal.com/one-pager/portugal/pakistan/english/index.html"
+     ],
+     [
+      "Applicants above 16 years of age must provide a valid Police Character Certificate. Applications without it are not accepted.",
+      "Portugal visa information for Pakistan (VFS Global)",
+      "https://www.vfsglobal.com/one-pager/portugal/pakistan/english/index.html"
+     ],
+     [
+      "All applicants have to appear in person, and incomplete files or expired attestations are not accepted.",
+      "Portugal visa information for Pakistan (VFS Global)",
+      "https://www.vfsglobal.com/one-pager/portugal/pakistan/english/index.html"
+     ],
+     [
+      "All documents must be in Portuguese or English. The checklist marks the FRC, tax papers, company registration and NOC as documents to be attested by the Ministry of Foreign Affairs.",
+      "Embassy of Portugal in Islamabad: tourism checklist",
+      "https://www.vfsglobal.com/one-pager/portugal/pakistan/english/pdf/checklist_PT_schengen_tourism.pdf"
+     ],
+     [
+      "The checklist asks for an FRC issued in English by NADRA, and bank statements for the last six months, signed and stamped by the bank.",
+      "Embassy of Portugal in Islamabad: tourism checklist",
+      "https://www.vfsglobal.com/one-pager/portugal/pakistan/english/pdf/checklist_PT_schengen_tourism.pdf"
+     ],
+     [
+      "The passport must be valid at least 3 months after the intended stay, issued within the previous 10 years, with 2 blank pages.",
+      "Embassy of Portugal in Islamabad: tourism checklist",
+      "https://www.vfsglobal.com/one-pager/portugal/pakistan/english/pdf/checklist_PT_schengen_tourism.pdf"
+     ],
+     [
+      "False or falsified documents, including fake bookings, lead to refusal.",
+      "Embassy of Portugal in Islamabad: tourism checklist",
+      "https://www.vfsglobal.com/one-pager/portugal/pakistan/english/pdf/checklist_PT_schengen_tourism.pdf"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "Can I apply for a Portugal visa online from Pakistan?",
+      "The visa information page for Portugal says all applicants have to appear in person, so the application is not completed online. We prepare the form and file with you before your appointment."
+     ],
+     [
+      "Does Portugal ask for a police certificate from Pakistan?",
+      "Yes. The visa information page says applicants above 16 must provide a valid Police Character Certificate, and applications without it are not accepted."
+     ],
+     [
+      "How early should I apply for a Portugal visa?",
+      "At least 15 calendar days before travel. The embassy's processing time is a minimum of 15 calendar days, so apply well before that."
+     ]
+    ]
    },
    {
     "slug": "sweden",
@@ -3002,7 +3054,8 @@
       "Can I perform Umrah on a Saudi tourist visa?",
       "The official eVisa portal says the tourist visa allows Umrah (not Hajj). For Pakistani passport holders, ask us about Umrah visas and packages from Islamabad."
      ]
-    ]
+    ],
+    "lead": "Pakistani passport holders need a visa for Saudi Arabia, and Pakistan is not on the official list of 72 countries for the tourist eVisa. Umrah and family visits have their own routes."
    },
    {
     "slug": "oman",
@@ -3312,7 +3365,26 @@
      "Wadi Rum",
      "Dead Sea"
     ],
-    "image": "https://www.touristjordan.com/wp-content/uploads/2023/02/shutterstock_1289351245-1024x683.jpg"
+    "image": "https://www.touristjordan.com/wp-content/uploads/2023/02/shutterstock_1289351245-1024x683.jpg",
+    "lead": "Pakistani passport holders need prior approval for a Jordan visa. Jordan's Ministry of Interior lists Pakistan among the restricted countries, which it defines as countries that need prior approval.",
+    "facts": [
+     [
+      "Pakistan is on the Ministry of Interior's list of restricted countries. The Ministry defines these as countries that need prior approval.",
+      "Ministry of Interior of Jordan: restricted and non-restricted countries",
+      "https://moi.gov.jo/EN/Pages/Restricted_and_Non_Restricted_Countries_Nationalities"
+     ],
+     [
+      "The Ministry of Interior has its own E-Applications service for visas and residence permits.",
+      "Ministry of Interior of Jordan: E-Applications",
+      "https://moi.gov.jo/EN/Pages/Visa_E_Applications"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "Do Pakistanis need prior approval for a Jordan visa?",
+      "Yes. Jordan's Ministry of Interior lists Pakistan among the restricted countries, which it defines as countries that need prior approval. Do not book a trip that you cannot change before the approval comes."
+     ]
+    ]
    },
    {
     "slug": "lebanon",
