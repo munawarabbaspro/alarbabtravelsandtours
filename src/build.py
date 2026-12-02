@@ -1414,14 +1414,23 @@ def updates_list(n=None):
         f'<a class="link" href="{su}" target="_blank" rel="noopener nofollow">Source: {e(sn)} ↗</a></span></li>'
         for dt, cn, u, t, x, sn, su in items) + "</ul>"
 
+VU_FAQS = [
+ ("Where do these visa updates come from?", "From the embassy, immigration department or ministry that made the change. Each update links to its source."),
+ ("Has the Greece visa appointment system changed in Pakistan?", "Yes. From 15 June 2026 appointments are booked on the GVCW site and files are submitted at the centres in Islamabad and Lahore, according to the Embassy of Greece."),
+ ("Can I apply for Sweden in Islamabad?", "Yes. Since 7 July 2025, for visits of up to 90 days, through VFS Global."),
+ ("Is the Sri Lanka ETA free for Pakistanis?", "From 25 May 2026 the 30-day tourist ETA is free of charge for Pakistani nationals. You still get the ETA before arrival."),
+]
 def build_visa_updates():
     content = (f'<section class="sec reveal"><div class="prose"><h2>Latest official visa updates for Pakistani travellers</h2>'
                f'<p>Changes announced by embassies and immigration departments, newest first. Each update links to the official notice and to our country guide. '
                f'Rules change, so check the official site before you apply. Final decision rests with the embassy.</p>{updates_list()}'
-               f'<p class="note">Last checked: {UPDATED_NOV}.</p></div></section>{cta_band("Not sure what changed for your visa?", "Send us your destination on WhatsApp and we check the latest official rules for your case.")}')
+               f'<p class="note">Last checked: {UPDATED_NOV}.</p></div></section>'
+               f'<section class="sec reveal"><div class="block"><h2>How to check an embassy update yourself</h2><ul class="checks"><li>Open the notice on the embassy or immigration site, not a screenshot</li><li>Look at the date: old notices stay online for years</li><li>If two pages of the same embassy differ, follow the newer dated notice and confirm with the visa centre</li><li>Check that the rule covers your visa type and your city</li><li>Do not pay anyone because of a rumour about a closing or opening date</li></ul>'
+               f'<p>Helpful pages: {_il("/guides/visa-appointment-booking-pakistan", "visa appointment booking")}, {_il("/countries/schengen", "Schengen country notes")}, {_il("/guides/visa-free-countries-for-pakistani-passport", "visa-free and on-arrival countries")} and {_il("/sources", "all official sources")}.</p></div></section>'
+               f'<section class="sec reveal"><div class="block"><h2>Visa update FAQs</h2>{faq_html(VU_FAQS)}</div></section>{cta_band("Not sure what changed for your visa?", "Send us your destination on WhatsApp and we check the latest official rules for your case.")}')
     ph = pagehead(f"Visa updates · {UPDATED_NOV}", "Visa updates for Pakistan", "Official embassy and immigration notices that change how Pakistanis apply, with links to the source.", UNS["it"], alt="Visa updates for Pakistani travellers")
     body = shell("/visa-updates", [("Home", "/"), ("Visa updates", None)], ph, content)
-    ld = [crumbs_ld([("Home", "/"), ("Visa updates", "/visa-updates")]),
+    ld = [faq_ld(VU_FAQS), crumbs_ld([("Home", "/"), ("Visa updates", "/visa-updates")]),
           {"@context": "https://schema.org", "@type": "ItemList", "name": "Official visa updates for Pakistani travellers",
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + u, "name": t} for i, (dt, cn, u, t, x, sn, su) in enumerate(VISA_UPDATES)]}]
     page("/visa-updates", "Visa Updates for Pakistanis (November 2026) | AL ARBAB",
@@ -4663,8 +4672,165 @@ GUIDES2 = [
             ("Does an appointment mean the visa is approved?", "No. It only lets you submit your file. The embassy makes the decision.")]),
 ]
 
+# ---- prompt 07: blog topics. Existing guides are extended (same URLs, titles and metas), two new guides are added. Facts carry their official source.
+def _src(n, u):
+    return f'<a class="link" href="{u}" target="_blank" rel="noopener nofollow">{n} ↗</a>'
+def _il(u, n):
+    return f'<a class="il" href="{u}">{n}</a>'
+G_EU = _src("European Commission: applying for a Schengen visa", "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en")
+G_UK = _src("GOV.UK: guide to supporting documents, updated 8 October 2026", "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk")
+G_SE = _src("Sweden visa checklist for Pakistan", "https://www.vfsglobal.com/one-pager/sweden/pakistan/english/pdf/Tourism-or-Visiting-Family-and-Friends-for-Pakistan.pdf")
+G_IT = _src("Embassy of Italy: tourist visa checklist", "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME15_Visto-C-Turismo-familiari-amici_ENG.pdf")
+G_DE = _src("German Missions in Pakistan: short-term visa", "https://pakistan.diplo.de/pk-en/service/visa-shortterm-1673126")
+G_DER = _src("German Missions in Pakistan: remonstration notice", "https://pakistan.diplo.de/pk-de/service/-/2208622")
+G_GR = _src("Embassy of Greece: visa appointments, 12 June 2026", "https://www.mfa.gr/missionsabroad/en/pakistan-en/news/announcement--visa-appointments.html")
+G_MOH = _src("Saudi Ministry of Health: Umrah health requirements 1447H (2026)", "https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf")
+
+def guides2_more():
+    return {
+ "/guides/visa-refused-what-to-do": dict(
+  sections=[
+   ("Visa refusal reasons: what officers look for", "<p>Refusal letters use different words, but most of them come back to the same questions. This table shows the question, what usually goes wrong and the paper that answers it.</p>"
+    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Question in the officer&#39;s mind</th><th>What goes wrong</th><th>What answers it</th></tr></thead><tbody>'
+    "<tr><td>Why are you travelling?</td><td>Vague plan, copied cover letter</td><td>" + _il("/guides/visa-cover-letter-pakistan", "Cover letter") + " and day-by-day plan</td></tr>"
+    "<tr><td>Can you pay?</td><td>Sudden deposits, income that does not match</td><td>" + _il("/guides/bank-statement-for-visa-from-pakistan", "Bank statement") + ", salary slips, tax returns</td></tr>"
+    "<tr><td>Will you return?</td><td>No proof of job, studies, business or family</td><td>" + _il("/guides/noc-letter-for-visa-pakistan", "NOC or leave letter") + ", registration papers, FRC</td></tr>"
+    "<tr><td>Do the papers agree?</td><td>Names, dates or salary differ between papers</td><td>One check of the whole file before submission</td></tr>"
+    "<tr><td>Is it the right embassy?</td><td>Applied where you spend fewer nights</td><td>Itinerary that shows the main destination</td></tr></tbody></table></div>"),
+   ("Schengen refusals: your rights", "<p>The European Commission says that if your application is rejected you are told why, and how to submit an appeal. The normal processing time is 15 days, and it can be extended to 45 days when a more detailed examination or more documents are needed (" + G_EU + ").</p>"
+    "<p>Appeal rules are set by each country. Germany stopped the remonstration (objection) procedure for visa rejections from 1 July 2025 (" + G_DER + "), so an old article telling you to send a remonstration letter to the German embassy is out of date. Read the last page of your own letter: it has the route and the deadline that apply to you.</p>"
+    "<p>See the embassy rules for each country on our " + _il("/countries/schengen", "Schengen visa") + " page.</p>"),
+   ("UK refusals: what the Home Office says helps and what does not", "<p>GOV.UK says you need to show you are a genuine visitor: that you will do a permitted activity, leave at the end, and can support yourself and pay for the return journey. It lists employer letters, enrolment letters, business registration and bank statements that show the origin of the funds as useful evidence.</p>"
+    "<p>The same guide lists papers that are less useful as evidence. They include:</p>" + _ul(["Hotel bookings, and flight bookings unless you are in transit", "Travel insurance", "Evidence of car ownership, business cards and personal photographs", "Bank statements or letters issued more than one year before the application", "Credit card statements and notarial certificates"], "refuse") +
+    "<p>So a UK file and a Schengen file are not the same: Schengen checklists ask for reservations and insurance, while the UK guide gives them little weight. Source: " + G_UK + ". More on our " + _il("/countries/united-kingdom", "UK visa") + " page.</p>"),
+   ("Before you reapply: a short checklist", _ul(["Write down each reason in the refusal letter, word for word", "Put one new or corrected document against each reason", "Check that names, dates, employer and income match everywhere", "Explain any large deposit with proof of where it came from", "Declare the refusal on the new form: hiding it is a new problem", "Do not reapply with the same file only because a slot is open", "Keep copies of both applications together"]) +
+    "<p>You can start with our " + _il("/eligibility-check", "free eligibility check") + ". We prepare and check the file; the embassy makes the decision.</p>")],
+  faqs=[("What are the most common visa refusal reasons for Pakistanis?", "Doubts about the purpose of the trip, funds that are not clearly yours, weak proof that you will return, and documents that do not agree with each other. Your own refusal letter states the reason in your case."),
+        ("Can I appeal a Schengen refusal from Pakistan?", "The European Commission says you are told why you were refused and how to appeal. The route and deadline differ by country and are in your refusal letter. Germany ended its remonstration procedure from 1 July 2025."),
+        ("Does a hotel booking help a UK visit visa?", "GOV.UK lists hotel bookings among documents that are less useful as evidence. Documents about your job, studies, business and the origin of your funds matter more.")]),
+ "/guides/bank-statement-for-visa-from-pakistan": dict(
+  sections=[
+   ("What the official checklists say", '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Destination</th><th>What the official page says about money papers</th></tr></thead><tbody>'
+    "<tr><td>" + _il("/countries/schengen/sweden", "Sweden") + "</td><td>Six months of bank statements, signed and stamped by the bank, with the NTN certificate and FBR acknowledgement of tax returns for the last two fiscal years. " + G_SE + "</td></tr>"
+    "<tr><td>" + _il("/countries/schengen/italy", "Italy") + "</td><td>Six months, signed and stamped. Fixed deposit accounts are not accepted. Employees are also asked for three years of income tax returns. " + G_IT + "</td></tr>"
+    "<tr><td>" + _il("/countries/united-kingdom", "United Kingdom") + "</td><td>Statements that show the origin of the funds. Statements or letters older than one year are less useful. " + G_UK + "</td></tr></tbody></table></div>"),
+   ("How to prepare your statement, step by step", '<ol class="steps">' + steps_html([
+     ("Start early", "Use the account that receives your salary or business income, and keep using it normally."),
+     ("Ask the bank for the period", "Request the number of months on your country checklist, up to a recent date."),
+     ("Get it signed and stamped", "Ask for the account maintenance certificate at the same time."),
+     ("Mark unusual entries", "For any large credit, attach proof: sale deed, gift letter, loan or committee papers, invoice."),
+     ("Compare with your other papers", "Salary credits should match the salary slips and the employer letter. Business receipts should fit the tax return.")]) + "</ol>"),
+   ("Salaried, business, student, retired: what goes with it", _ul(["<b>Employees:</b> three months of salary slips, the contract and a leave letter. See the " + _il("/guides/noc-letter-for-visa-pakistan", "NOC letter guide"),
+     "<b>Business owners:</b> company registration, NTN and tax returns, and the business account with the personal one", "<b>Students:</b> proof of enrolment, plus the papers of the parent or sponsor who pays",
+     "<b>Retired:</b> six months of pension statements", "<b>Dependants:</b> FRC or other proof of relationship with the person who pays"]) + "<p>The profiles follow the Sweden and Italy checklists linked above. Your own country page may ask for more: see " + _il("/countries", "all country guides") + ".</p>"),
+   ("If a sponsor pays for a UK visit", "<p>GOV.UK asks for evidence of what support is given and how, that the sponsor has enough for themselves and their dependants, and the relationship between you. If the sponsor lives in the UK, it also asks for proof that they are there legally (" + G_UK + ").</p>")],
+  faqs=[("Is a fixed deposit accepted for a visa?", "It depends on the embassy. The Embassy of Italy's tourist checklist says fixed deposit accounts are not accepted. Check your own country's checklist."),
+        ("Does the bank statement need a stamp?", "The Sweden and Italy checklists for Pakistan ask for statements signed and stamped by the bank."),
+        ("How old can a bank statement be for a UK visa?", "GOV.UK lists bank statements or letters issued more than one year before the application among less useful documents. Use a recent one.")]),
+ "/guides/noc-letter-for-visa-pakistan": dict(
+  sections=[
+   ("Who needs an NOC and who needs another letter", '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>You are</th><th>Letter usually asked for</th></tr></thead><tbody>'
+    "<tr><td>Government employee</td><td>NOC from the department, with the dates of the visit (Sweden and Italy checklists, for non-official travel)</td></tr>"
+    "<tr><td>Private employee</td><td>Employer letter approving leave, with position, salary, length of employment and contact details</td></tr>"
+    "<tr><td>Business owner</td><td>Company registration certificate and tax papers instead of an NOC</td></tr>"
+    "<tr><td>Student</td><td>Proof of enrolment and student card; for the UK, a letter confirming enrolment and leave of absence</td></tr>"
+    "<tr><td>Retired</td><td>Pension statements</td></tr></tbody></table></div><p>Sources: " + G_SE + ", " + G_IT + ", " + G_UK + ".</p>"),
+   ("NOC letter format you can adapt", '<p class="note" style="white-space:pre-line">[Company or department letterhead]\nDate: [date]\n\nTo: The Visa Officer, Embassy of [country]\nSubject: No objection certificate for [full name as on passport]\n\nThis is to certify that [name], CNIC [number], passport [number], has worked with us as [designation] since [joining date], with a monthly salary of [amount].\nWe have approved leave from [date] to [date] for a visit to [country] for [purpose], and have no objection to this travel.\n[Name] will resume duty on [date].\n\nFor confirmation, contact [name, designation, phone, email].\n\n[Signature and company stamp]</p><p>Fill in only true details. The officer may call or email the contact.</p>'),
+   ("Check it against the rest of the file", _ul(["Joining date is the same as in the contract", "Salary is the same as the slips and the bank credits", "Leave dates cover the whole trip in your itinerary", "The return-to-duty date is after the flight home", "The phone number and email work"]) +
+    "<p>Next: " + _il("/guides/visa-cover-letter-pakistan", "cover letter") + ", " + _il("/guides/bank-statement-for-visa-from-pakistan", "bank statement") + " and " + _il("/guides/visa-documents-explained", "all documents explained") + ".</p>"),
+   ("Children travelling without a parent", "<p>This is a different consent, often also called an NOC. For a child travelling with one parent or with neither, the Sweden checklist asks for an affidavit of consent from the other parent or both parents, with details of the trip and the guardian, copies of the non-travelling parent's CNIC and passport, and proof of school enrolment (" + G_SE + ").</p>")],
+  faqs=[("What should an employer NOC for a Schengen visa say?", "The Sweden checklist for Pakistan asks for the approved leave dates, position, salary, length of employment, purpose of absence and a contact number of the employer."),
+        ("Do government employees need an NOC for a visit visa?", "The Sweden and Italy checklists ask government employees for an NOC with the dates of the visit when the travel is not official."),
+        ("Does a child need an NOC from a parent?", "If a child travels with one parent or none, checklists ask for a consent affidavit, with copies of the non-travelling parent's CNIC and passport.")]),
+ "/guides/visa-appointment-booking-pakistan": dict(
+  sections=[
+   ("Where each country books appointments", '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Country</th><th>Booking route</th></tr></thead><tbody>' + "".join(f'<tr><td>{_il(u, e(n))}</td><td>{e(r)}</td></tr>' for n, r, u in APPOINTMENT_CENTRES) + "</tbody></table></div><p>Systems change, so open the country page for the official link before you book. Recent changes are on " + _il("/visa-updates", "visa updates") + ".</p>"),
+   ("Four systems, four habits", _ul(["<b>Visa centre slot:</b> you pick a date online. Greece, for example, has used the GVCW site since 15 June 2026 and does not accept requests made in other ways (" + G_GR + ")",
+     "<b>Waiting list:</b> you register and wait. The German missions say registration is free and one registration per person is enough; multiple registrations are cancelled (" + G_DE + ")",
+     "<b>Random draw:</b> the Czech Embassy selects from emails sent in a fixed window; see the " + _il("/countries/schengen/czech-republic", "Czech Republic page"),
+     "<b>Embassy only:</b> Poland takes applications at the embassy after booking on e-Konsulat; see the " + _il("/countries/schengen/poland", "Poland page")])),
+   ("When to book", "<p>A Schengen application must be submitted at least 15 days before the trip and no earlier than 6 months before it, and the normal processing time is 15 days, which can go up to 45 days (" + G_EU + "). Count back from your travel date: processing first, then the wait for a slot, then the days needed to prepare the file.</p><p>Do not buy a non-refundable ticket on the hope of a slot. See " + _il("/flight-hotel-reservation-for-visa", "flight and hotel reservation for visa") + ".</p>"),
+   ("Appointment sellers: how to stay safe", _ul(["Nobody can create a slot that the official system does not have", "Asking for money for a free waiting list is fraud, the German missions say", "Never share your login, passport scan or OTP with a stranger", "Check the confirmation email yourself on the official site", "If an offer sounds urgent and secret, leave it"], "refuse") + "<p>We do not sell slots. We prepare your file and guide you through the official booking.</p>")],
+  faqs=[("Is the German visa waiting list free?", "Yes. The German missions in Pakistan say registration is free of charge and anyone asking for money at that stage is a fraudster."),
+        ("How early can I apply for a Schengen visa?", "Up to 6 months before the trip and at least 15 days before it, according to the European Commission."),
+        ("Where is the Greece visa appointment booked?", "On the GVCW site since 15 June 2026, with submission at the centres in Islamabad and Lahore, according to the Embassy of Greece.")]),
+ "/guides/schengen-travel-insurance-from-pakistan": dict(
+  sections=[
+   ("How to read your policy before you submit", _ul(["<b>Amount:</b> €30,000 or more, written on the certificate", "<b>Area:</b> Schengen states, not one country", "<b>Dates:</b> first to last day of the stay, matching the form and reservations", "<b>Cover:</b> emergency medical care, hospitalisation and repatriation, including in the event of death", "<b>Name:</b> spelled as on the passport, with the right passport number"]) + "<p>The European Commission lists the same cover for every Schengen application (" + G_EU + "), and the Sweden checklist repeats that it must cover the whole Schengen area and the whole stay (" + G_SE + ").</p>"),
+   ("Schengen and UK files are different", "<p>For a Schengen visa the insurance is a required document. For a UK visit, GOV.UK lists travel insurance among documents that are less useful as evidence (" + G_UK + "). You may still want cover for your own safety, but it does not replace proof of funds and ties.</p><p>For other countries see the " + _il("/countries", "country guides") + ".</p>"),
+   ("If your dates change", "<p>If your appointment, flight or stay moves, check the policy dates again before you submit. A policy that starts after your arrival or ends before your return leaves part of the trip without cover. Tell the insurer before the policy starts and keep the new certificate with the new reservation. Our " + _il("/travel-insurance", "travel insurance") + " desk can check this with your " + _il("/flight-hotel-reservation-for-visa", "reservations") + ".</p>")],
+  faqs=[("Does Schengen insurance have to cover all 29 countries?", "It must be valid for the whole Schengen area and the whole stay, as the Sweden checklist for Pakistan states."),
+        ("Is travel insurance needed for a UK visit visa?", "GOV.UK lists travel insurance among documents that are less useful as evidence for a visit application.")]),
+}
+
+def guides2_new():
+    return [
+ dict(url="/guides/umrah-checklist-from-pakistan", pid=UNS["umrah"],
+      h1="Umrah checklist from Pakistan", title="Umrah Checklist from Pakistan 2026: Vaccines & Documents",
+      lead="What to prepare before Umrah: documents, vaccines, hotels, flights and what to pack, with the official Saudi sources.",
+      desc="Umrah checklist from Pakistan: documents, meningitis and polio vaccine rules from the Saudi Ministry of Health (1447H), hotels, flights and packing list.",
+      kw="umrah checklist from pakistan, umrah documents pakistan, umrah vaccination pakistan, umrah packing list",
+      sections=[
+       ("Umrah checklist in short", _ul(["Passport checked for validity and blank pages", "Umrah visa or other permitted route confirmed", "Meningitis and polio vaccination with certificate", "Hotels in Makkah and Madinah confirmed for your dates", "Return flight and transport between cities", "Nusuk account checked for permits", "Copies of every paper, on paper and on the phone"])),
+       ("Documents to collect", _ul(["A clear photo of each passport", "Passport-size photos", "Names exactly as on the passports", "Your dates, or the month you prefer", "Family or group details, with ages of children"]) + "<p>The Saudi authorities issue the visa and can change the rules. The Saudi tourist eVisa is open to listed countries and Pakistan is not on that list, so do not pay anyone who offers you one; see our " + _il("/countries/middle-east/saudi-arabia", "Saudi Arabia page") + " and the " + _src("Saudi visa platform", "https://visa.visitsaudi.com/") + ".</p>"),
+       ("Vaccines: what the Saudi Ministry of Health asks", '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Vaccine</th><th>1447H (2026) requirement</th></tr></thead><tbody>'
+        "<tr><td>Meningococcal meningitis (ACYW)</td><td>Required for Umrah from all countries. Conjugate: within the last 5 years. Polysaccharide: within the last 3 years. Either one at least 10 days before arrival.</td></tr>"
+        "<tr><td>Polio</td><td>Required for all arrivals from Pakistan, whatever the age or earlier doses: at least one dose of bOPV or IPV. The document recommends the IPV dose within the last 12 months and at least 4 weeks before arrival.</td></tr>"
+        "<tr><td>COVID-19</td><td>Proof of vaccine or immunity for listed groups: over 65, pregnant women and people with certain illnesses.</td></tr>"
+        "<tr><td>Seasonal influenza</td><td>Listed under recommendations, not under required vaccines.</td></tr></tbody></table></div><p>Source: " + G_MOH + ". This edition is for 1447H. Check the current edition before you travel, ask your doctor what suits you, and ask the airline which vaccination certificate it accepts, because Pakistan has its own airport health checks.</p>"),
+       ("Hotels, transport and flights", "<p>Decide how far you are ready to walk. Our packages list standard hotels (1km+), 3 Star hotels (600m), walking distance and front-row 5 Star hotels, with shared or private transport. Compare them on the " + _il("/umrah", "Umrah packages") + " page, and plan early for " + _il("/umrah/ramadan-umrah", "Ramadan") + ". For tickets see " + _il("/air-ticketing/islamabad-to-jeddah", "Islamabad to Jeddah flights") + ".</p><p>Before you pay, ask four questions: which hotel, how far, which transport, and what is not included.</p>"),
+       ("Packing list", _ul(["Ihram for men and modest clothing for women", "Comfortable sandals and a small bag for shoes", "Medicines in original packaging, with a doctor's note for long-term illness", "Unscented soap and toiletries for ihram", "Phone charger and plug adapter", "Photocopies of passport, visa and hotel booking", "Small water bottle and sun protection"]) + "<p>The Ministry advises pilgrims with chronic illness to carry papers about their condition and enough medicine in original packaging, and everyone to avoid direct sun during the rituals and drink enough.</p>"),
+       ("Timeline before you fly", '<ol class="steps">' + steps_html([
+        ("As soon as you know the month", "Send dates and number of travellers, compare packages and ask for the price on the day."),
+        ("Passport check", "Renew now if it is close to expiry. Names on every booking must match it."),
+        ("More than 4 weeks before", "Polio dose, so the 4-week recommendation is met. Ask about meningitis at the same visit."),
+        ("At least 10 days before", "Last moment for the meningitis vaccine under the Saudi document."),
+        ("Week of travel", "Check the official pages again, check Nusuk, print everything."),
+       ]) + "</ol>")],
+      faqs=[("Which vaccines are required for Umrah from Pakistan?", "The Saudi Ministry of Health document for 1447H (2026) lists meningococcal meningitis for everyone and polio for all arrivals from Pakistan, with COVID-19 proof for listed groups. Check the current edition before you travel."),
+            ("Is the flu vaccine required for Umrah?", "In the 1447H (2026) Saudi document, seasonal influenza is under recommendations and not under required vaccines. Check the current edition and Pakistani airport rules before travel."),
+            ("How early should I get the meningitis vaccine?", "At least 10 days before arrival, under the Saudi Ministry of Health document for 1447H."),
+            ("Can Pakistanis use the Saudi tourist eVisa for Umrah?", "Pakistan is not on the list of countries eligible for the Saudi tourist eVisa. Ask us which route applies to you and check the official platform."),
+            ("How much does Umrah cost from Islamabad?", "It depends on dates, hotels and airfare, so we quote on the day. Send your dates on WhatsApp.")]),
+ dict(url="/guides/visa-free-countries-for-pakistani-passport", pid=UNS["g_passport"],
+      h1="Visa-free and visa on arrival countries for Pakistanis", title="Visa-Free & On-Arrival Countries for Pakistani Passport 2026",
+      lead="Where Pakistanis can go without an embassy visa, checked on the official immigration pages, and the popular claims that are wrong.",
+      desc="Visa on arrival, ETA and e-visa countries for Pakistani passport holders, checked on official immigration sites: Maldives, Nepal, Sri Lanka, Kenya and more.",
+      kw="visa free countries for pakistani passport, visa on arrival for pakistani, eta countries pakistan, e visa countries for pakistan",
+      sections=[
+       ("Short answer", "<p>Few popular destinations are truly free of any step. Easy entry for Pakistanis comes in three forms: visa on arrival, an ETA you get online before travel, and an e-visa. This page lists only countries we have checked on the official immigration or embassy site, with the link. News lists based on passport rankings name about 30 destinations, but many are small islands with no direct flight from Pakistan, and the lists do not agree with each other.</p>"),
+       ("Visa on arrival", _ul(["<b>" + _il("/countries/south-asia/maldives", "Maldives") + ":</b> a tourist visa is granted on arrival. You need a passport with at least 1 month of validity, a confirmed return ticket, a prepaid booking at a registered place and enough funds. Everyone submits the IMUGA declaration within 96 hours before arrival. " + _src("Maldives Immigration", "https://immigration.gov.mv/visa/tourist-visa/"),
+         "<b>" + _il("/countries/south-asia/nepal", "Nepal") + ":</b> Pakistan is not on the Nepal Tourism Board's list of nationalities without visa on arrival. A tourist visa can be issued on arrival at Kathmandu, Pokhara and Lumbini airports, and you may fill the form online first. " + _src("Nepal Tourism Board", "https://ntb.gov.np/en/plan-your-trip/before-you-come/tourist-visa")])),
+       ("ETA: online approval before you fly", _ul(["<b>" + _il("/countries/south-asia/sri-lanka", "Sri Lanka") + ":</b> from 25 May 2026 Pakistan is one of 40 countries whose nationals get the 30-day tourist ETA free of charge. You must still get the ETA before arrival. " + _src("Sri Lanka ETA", "https://www.eta.gov.lk/slvisa/"),
+         "<b>" + _il("/countries/southern-africa/kenya", "Kenya") + ":</b> Pakistanis apply for an eTA online. The site recommends applying at least 2 weeks before travel. " + _src("Kenya eTA", "https://www.etakenya.go.ke/general-information")])),
+       ("E-visa: fully or mostly online", _ul(["<b>" + _il("/countries/south-asia/thailand", "Thailand") + ":</b> online on the official e-Visa site, only while outside Thailand. " + _src("Thai e-Visa", "https://www.thaievisa.go.th/"),
+         "<b>" + _il("/countries/south-asia/malaysia", "Malaysia") + ":</b> a visa is required; eVISA goes through the official portal. " + _src("Immigration Department of Malaysia", "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/"),
+         "<b>" + _il("/countries/south-asia/vietnam", "Vietnam") + ":</b> e-Visa for up to 90 days. " + _src("Vietnam e-Visa", "https://evisa.gov.vn/"),
+         "<b>" + _il("/countries/south-asia/cambodia", "Cambodia") + ":</b> tourist e-Visa, single entry, 1 month. " + _src("Cambodia e-Visa", "https://www.evisa.gov.kh/"),
+         "<b>" + _il("/countries/south-asia/indonesia", "Indonesia") + ":</b> C1 tourist visa (60 days) on the official site. Visa on arrival is not offered to a Pakistani passport there. " + _src("Indonesia e-Visa", "https://evisa.imigrasi.go.id/web/visa-selection"),
+         "<b>" + _il("/countries/central-asia/tajikistan", "Tajikistan") + ":</b> Pakistan is in the citizenship list on evisa.tj. " + _src("Tajikistan e-Visa", "https://www.evisa.tj/#/apply"),
+         "<b>" + _il("/countries/central-asia/turkey", "Türkiye") + ":</b> e-Visa only for holders of a valid Schengen, USA, UK or Ireland visa or residence permit. Others need a sticker visa. " + _src("Türkiye MFA", "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa")])),
+       ("Popular claims that are wrong", _ul(["<b>Bali is visa on arrival for Pakistanis:</b> not on the official Indonesian page", "<b>Uzbekistan e-visa for Pakistanis:</b> Pakistan is not in the citizenship list of the official form; see the " + _il("/countries/central-asia/uzbekistan", "Uzbekistan page"),
+         "<b>Egypt e-visa for Pakistanis:</b> Pakistan is not on the portal's list; see " + _il("/countries/north-africa/egypt", "Egypt"), "<b>Oman is visa free for Pakistanis:</b> Pakistan is not on the exempt lists for stays up to 14 days; see " + _il("/countries/middle-east/oman", "Oman"),
+         "<b>Saudi tourist eVisa for Pakistanis:</b> Pakistan is not among the eligible countries", "<b>Singapore or the Philippines without a visa:</b> both list Pakistan as needing one"], "refuse")),
+       ("Qatar: check before you book", "<p>Reports about Qatar visa on arrival for Pakistanis changed more than once in 2026. We have not been able to confirm the present position on an official Qatari page, so we do not list it as open. Ask us, or check with the Qatari authorities, before you pay for flights or hotels. See the " + _il("/countries/middle-east/qatar", "Qatar page") + ".</p>"),
+       ("At the airport: what easy entry still needs", _ul(["Return ticket and hotel booking you can show", "Funds for the stay", "Passport validity that the country asks for", "Any online arrival form, for example IMUGA for the Maldives", "Polio certificate where the country or airline asks for it"]) + "<p>Visa on arrival means the officer decides at the counter, and an airline can refuse boarding if a paper is missing. Compare all destinations in " + _il("/guides/visa-requirements-for-pakistani-passport", "visa requirements for Pakistani passport") + ", or book " + _il("/air-ticketing", "air tickets") + " after the entry rule is clear.</p>")],
+      faqs=[("Is the Maldives visa free for Pakistanis?", "A tourist visa is granted on arrival, so you do not apply before travel. You need a return ticket, a prepaid booking, funds and the IMUGA declaration, according to Maldives Immigration."),
+            ("Can Pakistanis get a visa on arrival in Nepal?", "Pakistan is not on the Nepal Tourism Board's list of nationalities without visa on arrival, and the visa can be issued at Kathmandu, Pokhara and Lumbini airports."),
+            ("Is Sri Lanka free for Pakistanis?", "From 25 May 2026 the 30-day tourist ETA is free of charge for Pakistani nationals, but you must get the ETA before arrival."),
+            ("Is Bali visa on arrival for Pakistanis?", "No. The official Indonesian e-Visa page does not offer visa on arrival for a Pakistani passport. It offers the C1 and D1 tourist visas."),
+            ("Can Pakistanis get a Türkiye e-visa?", "Only holders of a valid Schengen, USA, UK or Ireland visa or residence permit, according to the Turkish Foreign Ministry. Others apply for a sticker visa.")]),
+ ]
+
 def build_guides2():
     cards = []
+    more = guides2_more()
+    for g in GUIDES2:
+        x = more.get(g["url"])
+        if x and not g.get("_ext"):
+            g["sections"], g["faqs"], g["_ext"] = g["sections"] + x["sections"], g["faqs"] + x["faqs"], True
+    if not any(g["url"] == "/guides/umrah-checklist-from-pakistan" for g in GUIDES2):
+        GUIDES2.extend(guides2_new())
     for g in GUIDES2:
         secs = "".join(f'<div class="block" id="s{i}"><h2>{h}</h2>{body}</div>' for i, (h, body) in enumerate(g["sections"]))
         toc = "".join(f'<a href="#s{i}">{H.unescape(h)[:40]} <span>↓</span></a>' for i, (h, _) in enumerate(g["sections"]))
