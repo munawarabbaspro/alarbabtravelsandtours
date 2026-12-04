@@ -1167,6 +1167,20 @@ META_OVERRIDE.update({   # 24 Nov 2026 round: Umrah + target Asian countries + E
     "/countries/united-states": ("USA Visa from Pakistan: B1/B2, DS-160 & Interview Help | AL ARBAB",
         "USA B1/B2 visa from Pakistan: DS-160 form, appointment scheduling and interview preparation from Blue Area, Islamabad. The final decision rests with the US embassy."),
 })
+DESC_OVERRIDE = {   # v47 audit round (4 Dec 2026): descriptions that were under 120 characters
+    "/compliance": "How AL ARBAB TRAVEL AND TOURS works: we follow each embassy's rules and never submit fake documents or false information. Read our standards here.",
+    "/countries/oceania": "Visa help for Australia, New Zealand and Fiji from Pakistan: document checklists, official sources and file preparation at our Blue Area office, Islamabad.",
+    "/countries/united-states": "USA B1/B2 visa from Pakistan: DS-160 form, appointment scheduling and interview preparation from Blue Area, Islamabad. The US embassy decides every case.",
+    "/guides/visa-cover-letter-pakistan": "How to write a visa cover letter from Pakistan: what to include (purpose, itinerary, funding, ties to Pakistan), with a template you can adapt.",
+    "/tours/europe-tour-package-from-pakistan": "Europe (Italy & Schengen) tour package from Pakistan 2026: flights, hotels and the Schengen visa file in one booking from Islamabad. Plan on WhatsApp.",
+}
+_BIZ_REGIONS = {"australia": "Australia", "canada": "Canada", "central-asia": "Central Asia", "east-asia": "East Asia", "middle-east": "Middle East",
+                "north-africa": "North Africa", "oceania": "Oceania", "schengen": "Schengen", "south-america": "South America", "south-asia": "South Asia",
+                "united-states": "USA", "united-kingdom": "UK", "southern-africa": "Southern Africa"}
+for _k, _n in _BIZ_REGIONS.items():
+    DESC_OVERRIDE.setdefault(f"/countries/{_k}/visa/business-visa",
+        f"{_n} business visa from Pakistan: documents for meetings, conferences and trade shows, file preparation in Blue Area, Islamabad. Free check on WhatsApp.")
+
 _CITY_TRAVEL_PREFIX = ("/air-ticketing", "/hotel-booking", "/flight-hotel-reservation-for-visa", "/umrah", "/packages", "/honeymoon-packages", "/tours/", "/pakistan-tours", "/partner-airlines", "/travel-insurance")
 
 def city_links(url, html):
@@ -1178,7 +1192,8 @@ def city_links(url, html):
     return html.replace(mark, note + mark, 1) if note else html
 
 def page(url, title, desc, body, ld=None, kw="", image=None, extra_head="", extra_script="", priority="0.7", noindex=False, home=False):
-    title, desc = META_OVERRIDE.get(url, (title, desc))   # title, description, og:title, og:description and twitter tags all use these
+    title, desc = META_OVERRIDE.get(url, (title, desc))
+    desc = DESC_OVERRIDE.get(url, desc)   # title, description, og:title, og:description and twitter tags all use these
     canon = BASE + url
     if not noindex and len(title) > 60 and title.endswith(" | AL ARBAB"):
         title = title[:-len(" | AL ARBAB")]   # keep titles inside one search-result line
@@ -3164,6 +3179,28 @@ def build_region(r):
     for v in r["visas"]:
         build_region_visa(r, v)
 
+def _sub_sources(r, v):
+    """Official links for UK, USA, Canada and Australia visa sub-pages (same links as their main pages)."""
+    if r["slug"] not in ("united-kingdom", "united-states", "canada", "australia"):
+        return ""
+    srcs = REGION_OFFICIAL.get(r["slug"], [])
+    if r["slug"] == "australia" and v["slug"] == "business-visa":
+        srcs = srcs[:1]   # the second link is the tourist stream only
+    if not srcs:
+        return ""
+    return ('<div class="block" id="sources"><h2>Official sources</h2><p>Check the current rules on the official page before you apply. '
+            'The embassy or immigration authority makes the final decision. <a class="link" href="/editorial-policy">How we keep this page accurate →</a></p><ul class="srcs">'
+            + "".join(f'<li><a href="{u}" target="_blank" rel="noopener nofollow">{e(n)} ↗</a></li>' for n, u in srcs) + "</ul></div>")
+
+SUB_VISA_LINKS = [("/countries/united-kingdom/visa/standard-visitor-visa", "UK Standard Visitor visa"), ("/countries/united-kingdom/visa/business-visa", "UK business visa"),
+                  ("/countries/united-states/visa/b1-b2-visa", "USA B1/B2 visa"), ("/countries/united-states/visa/business-visa", "USA business visa"),
+                  ("/countries/canada/visa/visitor-visa", "Canada visitor visa"), ("/countries/canada/visa/business-visa", "Canada business visa"),
+                  ("/countries/australia/visa/visitor-visa", "Australia visitor visa"), ("/countries/australia/visa/business-visa", "Australia business visa")]
+
+def sub_visa_links_block(h="Visitor and business visas for the UK, USA, Canada and Australia"):
+    return (f'<div class="block"><h2>{e(h)}</h2><p>Document checklists and official sources for each visa type:</p><ul class="checks">'
+            + "".join(f'<li><a class="il" href="{u}">{e(n)}</a></li>' for u, n in SUB_VISA_LINKS) + "</ul></div>")
+
 def build_region_visa(r, v):
     url = f"/countries/{r['slug']}/visa/{v['slug']}"
     reqs = "".join(f"<li>{e(x)}</li>" for x in v["requirements"])
@@ -3190,6 +3227,7 @@ def build_region_visa(r, v):
 <div class="block"><h2>Processing time &amp; cost</h2><div class="facts" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Processing time</small><b>{e(v["processingTime"])}</b></div><div><small>Cost</small><b>Today's price on WhatsApp</b></div></div><p class="note" style="margin-top:12px">Embassy charges change often, so we don't publish them. Message us for the current all-in cost for your case.</p></div>
 {region_extra}
 <div class="block"><h2>Expert tips</h2><ul class="tips">{tips}</ul></div>
+{_sub_sources(r, v)}
 <div class="block"><h2>What we do for you</h2><div class="chipsrow"><span>Form filling &amp; error checking</span><span>Document translation &amp; attestation guidance</span><span>Appointment scheduling &amp; mock interviews</span></div></div>
 </div>'''
     ol = "".join(f'<a href="/countries/{r["slug"]}/visa/{o["slug"]}">{e(o["name"])} <span>→</span></a>' for o in other)
@@ -3279,7 +3317,7 @@ def build_country(c):
     tier = tier_of(c)
     we_do = (f"{NAME} processes and follows up your {c['name']} visit visa from Blue Area, Islamabad" if tier == 1 else
              f"{NAME} prepares and organises your {c['name']} visa file from Blue Area, Islamabad and guides you through the submission")
-    quick = e(lead_txt + f"The checklist has {len(c['docs_clean'])} documents, including {', '.join(key_docs[:-1]).lower()} and {key_docs[-1].lower()}. ") + \
+    quick = e(lead_txt + f"The checklist has {len(c['docs_clean'])} documents, including {', '.join(key_docs[:-1]).lower()} and {key_docs[-1].lower()}.") + "</p><p>" + \
             f'{e(we_do)}; <a class="link" href="{wa("Hi, I need help with a " + c["name"] + " visa.")}" target="_blank" rel="noopener">start with a free WhatsApp check</a>. Final decision rests with the embassy.'
 
     common = {}
@@ -3451,6 +3489,7 @@ def build_visa_services():
 <div><h3><a href="/countries/united-kingdom">UK visa consultant Islamabad</a></h3><p>Whether you need a Business Visa, a Standard Visitor Visa, or a Tourist Visa, our visa agents in ISB assist with UKVI requirements, financial proof compilation, and interview preparation.</p></div>
 <div><h3><a href="/countries/united-states">USA visa file preparation (B1/B2)</a></h3><p>Securing a US visa requires meticulous preparation. We help with DS-160 form filling, document review and interview preparation, from B1/B2 tourist visas to business visas. You attend the interview yourself.</p></div>
 <div><h3><a href="/countries/canada">Canada</a> &amp; <a href="/countries/australia">Australia</a> visas</h3><p>We prepare visitor visa files for Canada (TRV) and Australia (Subclass 600) with care and accuracy, and guide you through the online application.</p></div></div>
+<p>Visa pages by type: {", ".join(f'<a class="link" href="{u}">{e(n)}</a>' for u, n in SUB_VISA_LINKS)}.</p>
 <h2>Why choose our visa consultancy in ISB?</h2><p>Located in Blue Area, {NAME} is a DTS-licensed travel agency and visa consultancy. We don't just fill out forms; we prepare each file around your specific profile.</p>
 <div class="kw"><span>Visa agent ISB</span><span>Visa processing Islamabad</span><span>Visa documentation Islamabad</span><span>Embassy visa support Islamabad</span></div></div></section>
 {sec("Frequently asked questions", "", faq_html(FAQ_VISA))}
@@ -3491,6 +3530,7 @@ def build_service(slug, name, ic, desc, req_kind):
 <div class="block"><h2>How we work</h2><ol class="steps">{steps_html(HOW_WE_WORK)}</ol></div>
 {db}
 {rb}
+{sub_visa_links_block() if slug in ("tourist-visa", "business-visa") else ""}
 <div class="block"><h2>FAQs</h2>{faq_html(faqs)}</div>
 </div>'''
     others = "".join(f'<a href="/visa-services/{s}">{n} <span>→</span></a>' for s, n, *_ in VISA_SERVICES if s != slug)
@@ -4426,7 +4466,7 @@ def build_sources():
     ph = pagehead("Trust", "Official sources for<br>every visa guide", f"The government and embassy pages behind our country guides: {total} links, {dests} destinations.")
     body = shell("/sources", [("Home", "/"), ("Official sources", None)], ph, f'<div class="stack" style="margin-top:20px">{intro}{groups}</div>')
     page("/sources", "Official Sources for Our Visa Guides | AL ARBAB",
-         f"The official government and embassy pages behind our visa guides: {total} links across {dests} destinations, in one place.",
+         f"The official government and embassy pages behind our visa guides: {total} links across {dests} destinations, in one place, so you can check each rule yourself.",
          body, [crumbs_ld([("Home", "/"), ("Official sources", "/sources")])], priority="0.5")
 
 def build_html_sitemap():
