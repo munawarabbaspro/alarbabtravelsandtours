@@ -3318,7 +3318,11 @@ def build_country(c):
     tier = tier_of(c)
     we_do = (f"{NAME} processes and follows up your {c['name']} visit visa from Blue Area, Islamabad" if tier == 1 else
              f"{NAME} prepares and organises your {c['name']} visa file from Blue Area, Islamabad and guides you through the submission")
-    quick = e(lead_txt + f"The checklist has {len(c['docs_clean'])} documents, including {', '.join(key_docs[:-1]).lower()} and {key_docs[-1].lower()}.") + "</p><p>" + \
+    _keep = set(c["name"].split()) | {"Pakistan", "Pakistani", "Islamabad", "Embassy", "NADRA", "CNIC", "FRC", "NTN", "FBR"}
+    _lc = lambda s: " ".join(w if (w in _keep or (w.isupper() and len(w) > 1)) else w.lower() for w in s.split())
+    _docs_txt = (f"The checklist has {len(c['docs_clean'])} documents, including {', '.join(_lc(x) for x in key_docs[:-1])} and {_lc(key_docs[-1])}."
+                 if max(len(x) for x in key_docs) <= 45 else f"The checklist below has {len(c['docs_clean'])} documents.")
+    quick = e(lead_txt + _docs_txt) + "</p><p>" + \
             f'{e(we_do)}; <a class="link" href="{wa("Hi, I need help with a " + c["name"] + " visa.")}" target="_blank" rel="noopener">start with a free WhatsApp check</a>. Final decision rests with the embassy.'
 
     common = {}
@@ -3331,7 +3335,7 @@ def build_country(c):
     only_block = (f'<div class="block" id="specific"><h2>What is specific to {e(c["name"])}</h2><p>Most {e(REGIONS[c["region"]]["name"])} checklists share the basics. These items are particular to {e(c["name"])}:</p><ul class="docs">' + "".join(f"<li>{e(d)}</li>" for d in only_here[:6]) + "</ul></div>") if only_here else ""
     places = "".join(f"<span class='pl'>{e(p)}</span>" for p in c["popularPlaces"])
     gal = "".join(f'<figure>{picture(g[1], f"{g[0]}, {c["name"]}", 800, 600, "(max-width:600px) 100vw, 300px")}<figcaption class="pl">{e(g[0])}</figcaption></figure>' for g in c["gallery"])
-    rest = "".join(f"<span class='pl'>{e(p)}</span>" for p in c["popularPlaces"][len(c["gallery"]):])
+    rest = "".join(f"<span class='pl'>{e(p)}</span>" for p in c["popularPlaces"] if p not in {g[0] for g in c["gallery"]})
     if gal:
         places_block = f'<div class="block"><h2>Top places to visit in {e(c["name"])}</h2><div class="gallery">{gal}</div>{f"<div class=\"chipsrow\" style=\"margin-top:12px\">{rest}</div>" if rest else ""}</div>'
     else:
