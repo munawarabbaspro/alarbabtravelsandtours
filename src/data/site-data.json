@@ -511,6 +511,16 @@
       "The embassy says the visa centre charges for its services; ask the agency for the amount.",
       "Embassy of Switzerland in Pakistan: Where to apply for a Schengen visa? (27 Apr 2026)",
       "https://www.schweiz-pakistan.eda.admin.ch/en/where-to-apply-for-a-schengen-visa"
+     ],
+     [
+      "The Swiss Embassy recommends applying early, at the earliest 6 months before the planned journey. As a general rule the consulate decides within 15 days; this can be longer in individual cases.",
+      "Embassy of Switzerland in Pakistan: Schengen visa procedure",
+      "https://www.schweiz-pakistan.eda.admin.ch/en/application-schengen-visa-procedure"
+     ],
+     [
+      "The embassy recommends a travel insurance policy 'valid on first entry' for 7, 14, 31, 90 or 365 days depending on the trip, rather than a policy for fixed dates.",
+      "Embassy of Switzerland in Pakistan: Schengen visa procedure",
+      "https://www.schweiz-pakistan.eda.admin.ch/en/application-schengen-visa-procedure"
      ]
     ],
     "faq_extra": [
@@ -521,6 +531,10 @@
      [
       "How do I book a Switzerland visa appointment?",
       "On the Gerry's / VFS website, or by phone on +92 51 848 58 36, as listed by the Embassy of Switzerland in Pakistan."
+     ],
+     [
+      "How long does a Switzerland visa take from Pakistan?",
+      "The Embassy of Switzerland in Pakistan says the consulate decides within 15 days as a general rule, and that this can be longer in individual cases. It recommends applying early, at the earliest 6 months before you travel."
      ]
     ]
    },
@@ -552,7 +566,53 @@
      "Hallstatt",
      "Innsbruck"
     ],
-    "image": "https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&q=80&w=800"
+    "image": "https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&q=80&w=800",
+    "facts": [
+     [
+      "Austrian Schengen visas are applied for at the competent Austrian consulate in the country where the applicant legally resides. In some countries an external service provider receives applications and forwards them; it plays no role in the decision.",
+      "Austrian Foreign Ministry (BMEIA): Visa",
+      "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/visa"
+     ],
+     [
+      "An application is admissible only if it is lodged within six months and not later than 15 calendar days before the trip starts.",
+      "Austrian Foreign Ministry (BMEIA): Visa",
+      "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/visa"
+     ],
+     [
+      "The passport must be not older than 10 years, valid for three months after the visa expires and have two free pages. Travel medical insurance needs a minimum cover of 30,000 euro.",
+      "Austrian Foreign Ministry (BMEIA): Visa",
+      "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/visa"
+     ],
+     [
+      "If you cannot show your own funds, a person residing in Austria can submit an electronic declaration of sponsorship. English documents do not need a German translation.",
+      "Austrian Foreign Ministry (BMEIA): Visa",
+      "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/visa"
+     ],
+     [
+      "As a rule a decision should take no more than 15 calendar days; if further checks are needed it can take up to 45 calendar days.",
+      "Austrian Foreign Ministry (BMEIA): Visa",
+      "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/visa"
+     ],
+     [
+      "The ministry warns against so-called visa agencies that demand large sums of money, and says claims that a large amount of money is needed to obtain a visa are false.",
+      "Austrian Foreign Ministry (BMEIA): Visa",
+      "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/visa"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "Where do Pakistanis apply for an Austria visa?",
+      "The Austrian Foreign Ministry says Schengen visas for Austria are applied for at the competent Austrian consulate in the country where you legally reside, or at an external service provider where the consulate uses one. Apply to Austria if it is your main destination. We prepare your file and guide you through the submission; the consulate decides."
+     ],
+     [
+      "How early can I apply for an Austria visa?",
+      "Within six months and no later than 15 calendar days before your trip starts, according to the Austrian Foreign Ministry. A decision normally takes up to 15 calendar days, and up to 45 if further checks are needed, so apply early."
+     ],
+     [
+      "Do I need to translate my documents into German for Austria?",
+      "No, not for documents in English. The Austrian Foreign Ministry says English documents do not need a German translation; the consulate may ask for translations of documents in other languages."
+     ]
+    ]
    },
    {
     "slug": "belgium",
