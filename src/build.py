@@ -847,8 +847,9 @@ TIER2_NAME = "Visa File Preparation & Guidance — Europe, Schengen, UK, USA, Ca
 TIER2_SHORT = "Visa File Preparation & Guidance"
 # Owner's priority order. Philippines and Tajikistan have no country guide yet; they are skipped (not shown) until a guide
 # is written from official sources, so no placeholder page is ever published.
-TIER1_ORDER = ["thailand", "malaysia", "singapore", "indonesia", "sri-lanka", "vietnam", "japan", "cambodia", "philippines",
-               "azerbaijan", "bahrain", "turkey", "uzbekistan", "tajikistan", "bangladesh"]
+# Owner's focus order (5 Dec 2026): these countries come first in every list and cross-link block
+TIER1_ORDER = ["thailand", "malaysia", "indonesia", "uzbekistan", "tajikistan", "singapore", "nepal", "sri-lanka", "bangladesh",
+               "vietnam", "azerbaijan", "cambodia", "bahrain", "japan", "philippines", "turkey"]
 REGION_ORDER = ["south-asia", "east-asia", "central-asia", "middle-east", "schengen", "united-kingdom", "united-states", "canada",
                 "australia", "oceania", "north-africa", "southern-africa", "south-america"]
 TIER2_MAIN = [("schengen", "Schengen (Europe)"), ("united-kingdom", "United Kingdom"), ("united-states", "United States"),
