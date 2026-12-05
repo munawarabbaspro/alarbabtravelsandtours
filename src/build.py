@@ -161,8 +161,16 @@ CHECKED_NOV = {"thailand", "italy", "singapore", "indonesia", "uzbekistan", "bah
 UPDATED_NOV, TODAY_NOV = "November 2026", "2026-11-11"
 LASTMOD_NOV_PREFIX = ("/countries/united-kingdom", "/countries/canada", "/countries/australia")
 LASTMOD_NOV_URLS = {"/visa-updates", "/", "/guides/schengen-travel-insurance-from-pakistan", "/travel-insurance", "/visa-appointments", "/guides/schengen-visa-requirements-from-pakistan"}
+CHECKED_DEC = {"austria", "switzerland"}   # v49 GEO round: official facts read 5 Dec 2026 (patch_v48)
+UPDATED_DEC, TODAY_DEC = "December 2026", "2026-12-05"
 def upd_of(c):
-    return UPDATED_NOV if c["slug"] in CHECKED_NOV else UPDATED
+    return UPDATED_DEC if c["slug"] in CHECKED_DEC else UPDATED_NOV if c["slug"] in CHECKED_NOV else UPDATED
+
+# real last-change date of each page, from git history (tools/lastmod.py); used for dateModified in schema
+_LMF = os.path.join(ROOT, "data", "lastmod.json")
+REAL_LASTMOD = json.load(open(_LMF, encoding="utf-8")) if os.path.exists(_LMF) else {}
+def lastmod_of(url):
+    return REAL_LASTMOD.get(url, TODAY)
 GSC_CODE = ""         # Google Search Console HTML-tag code (content value only). Empty = no tag.
 BING_CODE = ""        # Bing Webmaster verification code. Empty = no tag.
 GA_ID = "G-T4BRVJZGNR"   # Google Analytics 4 measurement ID (AL ARBAB). Empty = no tracking script.
@@ -1205,7 +1213,7 @@ def page(url, title, desc, body, ld=None, kw="", image=None, extra_head="", extr
         kind = "CollectionPage" if url in ("/countries", "/packages", "/guides", "/sitemap") else ("Article" if url.startswith("/guides/") else "WebPage")
         wp = {"@context": "https://schema.org", "@type": "WebPage" if kind == "Article" else kind, "@id": canon + "#webpage", "url": canon, "name": title, "description": fit_desc(desc),
               "inLanguage": "en-PK", "isPartOf": {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": NAME}, "about": {"@id": BASE + "/#org"},
-              "dateModified": TODAY, "primaryImageOfPage": {"@type": "ImageObject", "url": img}}
+              "dateModified": lastmod_of(url), "primaryImageOfPage": {"@type": "ImageObject", "url": img}}
         lds.append(wp)
     ldt = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)
     robots = "noindex,follow" if noindex else "index,follow,max-image-preview:large,max-snippet:-1"
@@ -3697,7 +3705,12 @@ def build_umrah():
                f'<ul class="pln-list">{f}</ul></article>')
     ph_ = "".join(feat(*x) for x in [("✈️", "Flights", "We arrange return flights and quote them for your dates on WhatsApp."), ("🏨", "Hotels", "We book Makkah and Madinah hotels for your dates."), ("🚌", "Transport", "Shared or private transport, as listed in your package."), ("🛂", "Umrah visa file", "We prepare your visa file. The Saudi authorities make the decision.")])
     why = "".join(f"<li><span><b>{a}</b><br>{b}</span></li>" for a, b in [("Visa file preparation", "We check your documents and prepare your Umrah visa file. The decision rests with the Saudi authorities."), ("Hotels confirmed for your dates", "Confirmed Makkah & Madinah hotel location before you pay"), ("Flights arranged", "Return flights from Islamabad, quoted for your dates on WhatsApp"), ("Support", "WhatsApp and phone support, Mon–Sat, 9am–8pm")])
-    content = f'''<section class="sec reveal"><div class="umrah"><div class="t"><span class="eyebrow">Spiritual journey</span><h2 class="qh">"Perform Umrah and Hajj, as they remove poverty and sins…"</h2><p>— Prophet Muhammad (PBUH). From budget-friendly economy stays to premium 5-star luxury experiences — we arrange your hotels, flights and Umrah visa file.</p></div><div class="pic">{picture(UMRAH_IMG, "Umrah packages from Pakistan 2026 – Makkah", 1000, 667, "(max-width:1000px) 100vw, 560px")}</div></div></section>
+    quick_umrah = ('<section class="sec"><div class="block answer" id="answer"><h2>Umrah packages from Islamabad: quick answer</h2>'
+                   f'<p>{NAME}, in Blue Area, Islamabad, arranges Umrah packages from Economy to 3, 4 and 5 Star: hotels in Makkah and Madinah, return flights, '
+                   'transport and Umrah visa file preparation. Visa and health rules are set by the Saudi authorities, see the '
+                   '<a class="link" href="https://haj.gov.sa/ur/Umrah" target="_blank" rel="noopener nofollow">official Saudi Umrah website</a>, and they decide every visa.</p>'
+                   f'<p>Send your dates and group size on <a class="link" href="{wa("Hi, I want Umrah package details.")}" target="_blank" rel="noopener">WhatsApp</a> for today’s price.</p></div></section>\n')
+    content = quick_umrah + f'''<section class="sec reveal"><div class="umrah"><div class="t"><span class="eyebrow">Spiritual journey</span><h2 class="qh">"Perform Umrah and Hajj, as they remove poverty and sins…"</h2><p>— Prophet Muhammad (PBUH). From budget-friendly economy stays to premium 5-star luxury experiences — we arrange your hotels, flights and Umrah visa file.</p></div><div class="pic">{picture(UMRAH_IMG, "Umrah packages from Pakistan 2026 – Makkah", 1000, 667, "(max-width:1000px) 100vw, 560px")}</div></div></section>
 {sec("Choose the package that fits your journey", "Pre-designed packages and fully customizable options to suit your preferences.", f'<div class="plns">{pk}</div>', "packages")}
 {sec("What we arrange for your Umrah", f"{NAME} is a DTS-licensed travel agency in Blue Area, Islamabad. We arrange Umrah packages, hotels and flights, and we prepare your Umrah visa file.", f'<div class="grid g4">{ph_}</div>')}
 <section class="sec reveal"><div class="band"><div><h2>Customized Umrah planning</h2><p>Build your own itinerary: choose your hotels in Makkah &amp; Madinah, private GMC or luxury bus transport, flexible stays of 7, 10, 15 or 30 days, as a group or private family package.</p></div><div><a class="btn wa" href="{wa("Hi, I would like a custom Umrah quote.")}" target="_blank" rel="noopener">Request custom quote</a></div></div></section>
@@ -4410,7 +4423,7 @@ def build_guides():
         aside = f'<aside class="aside"><nav class="mini toc" aria-label="On this page"><h3>On this page</h3>{toc}</nav>{ctacard("visa")}<nav class="mini"><h3>More guides</h3>' + "".join(f'<a href="{g[0]}">{e(g[1])} <span>→</span></a>' for g in guides if g[0] != url) + "</nav></aside>"
         ph = pagehead(f"Guide · Updated {UPDATED}", e(h1), e(lead), pid, alt=h1, actions=f'<a class="btn wa" href="{wa("Hi, I have a question about " + h1 + ".")}" target="_blank" rel="noopener">💬 Ask an adviser</a>')
         body = shell("/guides", [("Home", "/"), ("Guides", "/guides"), (h1, None)], ph, f'<div class="layout">{main}{aside}</div>{cta_band()}')
-        art = {"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "image": U(pid, 1200), "datePublished": TODAY, "dateModified": TODAY,
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "image": U(pid, 1200), "datePublished": TODAY, "dateModified": lastmod_of(url),
                "author": {"@type": "Organization", "name": NAME, "url": BASE + "/"}, "publisher": {"@id": BASE + "/#org"}, "mainEntityOfPage": BASE + url, "inLanguage": "en-PK"}
         page(url, title, desc, body, [crumbs_ld([("Home", "/"), ("Guides", "/guides"), (h1, url)]), art, faq_ld(faqs)], kw, image=U(pid, 1200), priority="0.8")
     cards = "".join(f'<a class="vt" href="{g[0]}"><h3>{e(g[1])}</h3><p>{e(g[2])}</p><span class="go">Read the guide →</span></a>' for g in guides) + "".join(build_guides2())
@@ -4901,7 +4914,7 @@ def build_guides2():
         aside = f'<aside class="aside"><nav class="mini toc" aria-label="On this page"><h3>On this page</h3>{toc}</nav>{ctacard("visa file")}<nav class="mini"><h3>More guides</h3><a href="/guides">All guides <span>→</span></a>{others}</nav></aside>'
         ph = pagehead(f"Guide · Updated {UPDATED_NOV if g['url'] in LASTMOD_NOV_URLS else UPDATED}", e(g["h1"]), e(g["lead"]), g["pid"], alt=g["h1"], actions=f'<a class="btn wa" href="{wa("Hi, I have a question: " + g["h1"])}" target="_blank" rel="noopener">💬 Ask an adviser</a>')
         body = shell("/guides", [("Home", "/"), ("Guides", "/guides"), (g["h1"], None)], ph, f'<div class="layout">{main}{aside}</div>{cta_band()}')
-        art = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"], "image": U(g["pid"], 1200), "datePublished": TODAY, "dateModified": TODAY,
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"], "image": U(g["pid"], 1200), "datePublished": TODAY, "dateModified": lastmod_of(g["url"]),
                "author": {"@type": "Organization", "name": NAME, "url": BASE + "/"}, "publisher": {"@id": BASE + "/#org"}, "mainEntityOfPage": BASE + g["url"], "inLanguage": "en-PK"}
         title = g["title"] if len(g["title"]) <= 65 else g["title"][:62].rsplit(" ", 1)[0]
         page(g["url"], title, g["desc"], body, [crumbs_ld([("Home", "/"), ("Guides", "/guides"), (g["h1"], g["url"])]), art, faq_ld(g["faqs"])], g["kw"], image=U(g["pid"], 1200), priority="0.7")
