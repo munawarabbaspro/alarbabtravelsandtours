@@ -269,3 +269,22 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('show'))set(false,1)});
   if(!seen)setTimeout(function(){if(!w.classList.contains('show')&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))set(true)},700);
 })();
+
+/* Chat assistant (MyChatBot, owner's account, 21 Dec 2026). Its script is ~570 KB, so it loads only when the visitor taps our button.
+   Its own bubble is hidden in style.css: it covered the WhatsApp button and the mobile contact bar, and has no keyboard access. */
+(function(){var B='https://storage.googleapis.com/mychatbot-widget-assets/v1/',b=document.createElement('button'),h,st=0,LB='<span>Ask our assistant</span>',
+    IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/></svg>';
+  b.id='aa-chat';b.type='button';b.innerHTML=IC+LB;b.setAttribute('aria-label','Ask our assistant (automated chat)');document.body.appendChild(b);
+  h=document.createElement('i');h.className='mcb_widget_activator_button';h.hidden=true;document.body.appendChild(h);  /* MyChatBot opens and closes the chat when an element with this class is clicked */
+  function busy(o){b.classList.toggle('busy',o);b.setAttribute('aria-busy',o)}
+  function fail(){st=0;busy(false);var t=document.getElementById('toast');if(t){t.textContent='Chat could not open. Please use WhatsApp or call us.';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},5000)}}
+  function open(){var n=0,i=setInterval(function(){if(document.querySelector('#mcb-widget-portal .use-tailwind')&&document.documentElement.style.getPropertyValue('--mcb-color-primary')){clearInterval(i);st=2;busy(false);h.click()}else if(++n>80){clearInterval(i);fail()}},100)}
+  b.addEventListener('click',function(){if(st===1)return;if(typeof window.gtag==='function')window.gtag('event','chat_open',{page_path:location.pathname});
+    if(st===2){h.click();return}
+    st=1;busy(true);if(window.MyChatBot){open();return}
+    var l=document.createElement('link');l.rel='stylesheet';l.href=B+'style.css';document.head.appendChild(l);
+    var d=document.createElement('div');d.id='my-chat-widget-container';document.body.appendChild(d);
+    var s=document.createElement('script');s.src=B+'widget.js';s.onerror=function(){s.remove();d.remove();l.remove();fail()};
+    s.onload=function(){try{window.MyChatBot.mount('#my-chat-widget-container',{account_id:'582016b7-9552-42b0-801d-65090d943d90',widget_id:'site-65566',api_url:'https://api.mychatbot.app',assistant_name:'Alarbabtravel Assistant',color:'#0e7c86',lang:'en',ad_widget_title:'',ad_widget_description:'',ad_popup_messages:[]});open()}catch(e){fail()}};
+    document.body.appendChild(s)});
+})();

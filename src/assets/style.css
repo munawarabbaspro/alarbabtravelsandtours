@@ -1131,3 +1131,11 @@ footer.fB a:focus-visible,footer.fB summary:focus-visible,footer.fB input:focus-
 @media(max-width:1000px){#aa-umrah{right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){#aa-umrah,#aa-umrah.show{transition:none;transform:none}#aa-umrah .dots .on i::after{animation:none;transform:none}#aa-umrah .sl.in>*,#aa-umrah .sl.in .rt i{animation:none}#aa-umrah .pa{display:none}}
 @media print{#aa-umrah,#aa-tab{display:none}}
+
+/* chat assistant button (app.js) and the third-party chat window in the site's teal */
+#aa-chat{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid #9cc9c6;border-radius:999px;background:#fff;color:#0a5c64;font:700 14px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 14px 30px -12px rgba(9,40,44,.55);transition:background .2s}
+#aa-chat:hover{background:#e6f3f2}#aa-chat:focus-visible{outline:3px solid #10202b;outline-offset:2px}#aa-chat.busy{opacity:.65;cursor:progress}
+@media(max-width:1000px){#aa-chat{left:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:48px;padding:0;justify-content:center}#aa-chat span{display:none}}
+@media print{#aa-chat{display:none}}
+:root{--mcb-color-primary:#0e7c86!important;--mcb-color-primary-or-black:#0e7c86!important;--mcb-color-primary-opposite:#fff!important}
+#mcb-widget-portal .mcb-pointer-events-none.mcb-topmost.mcb-relative{visibility:hidden!important}#mcb-widget-portal .mcb-pointer-events-none.mcb-topmost.mcb-relative *{visibility:hidden!important;pointer-events:none!important}
