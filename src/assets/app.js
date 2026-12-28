@@ -156,6 +156,12 @@ $$('[data-deps]').forEach(function(sc){var n=new Date(),t=new Date(n.getTime()-n
   $$('[data-dep]',sc).forEach(function(l){if(l.getAttribute('data-dep')<=t)l.hidden=true});
   $$('.ud',sc).forEach(function(c){if(!$$('[data-dep]:not([hidden])',c).length)c.hidden=true});
   if(!$$('.ud:not([hidden])',sc).length)sc.hidden=true});
+/* Umrah flyers: hide passed ones; count shares (api.whatsapp.com, so not a whatsapp_click lead) */
+(function(){var n=new Date(),t=new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $$('figure.fly[data-dep]').forEach(function(f){if(f.getAttribute('data-dep')<=t)f.hidden=true});
+  $$('#flyers').forEach(function(s){if(!$$('figure.fly:not([hidden])',s).length)s.hidden=true});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fly-b');if(!a||typeof window.gtag!=='function')return;
+    window.gtag('event',a.classList.contains('fly-s')?'share':'file_download',{method:'flyer',link_url:a.href,page_path:location.pathname})})})();
 
 /* Umrah form: next 8 months, 14 / 21 days */
 var um=$('#umrahForm');

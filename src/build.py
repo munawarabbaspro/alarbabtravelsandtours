@@ -155,6 +155,7 @@ def umrah_popup():
     R = [r for r in DATA["umrah_monthly"] if r.get("rates")]
     t = lambda f: sorted([r["dates"][-1][0], min(v[0] for v in r["rates"].values())] for r in R if f(r))
     rows = [["December Umrah", "21 days, Fly Jinnah, SalamAir, PIA", "Assalam o Alaikum, December Umrah package details chahiye", t(lambda r: r["dates"][0][0][:7] == "2026-12" and r["days"] == 21), "December 2026"],
+            ["January Umrah", "14 or 21 days, AirSial, PIA, Qatar Airways, Saudia", "Assalam o Alaikum, January Umrah package details chahiye", t(lambda r: r["dates"][0][0][:7] == "2027-01" and not r["ramadan"] and "Shabaan" not in (r.get("kick") or "")), "January 2027"],
             ["Shabaan Umrah", "21 days, Fly Jinnah from Islamabad", "Assalam o Alaikum, Shabaan Umrah package details chahiye", t(lambda r: "Shabaan" in (r.get("kick") or "")), "January 2027"],
             ["Ramadan Umrah", "21 or 28 days, Fly Jinnah and Saudia", "Assalam o Alaikum, Ramadan Umrah package details chahiye", t(lambda r: r["ramadan"]), "February to March 2027"]]
     return json.dumps({"up": up, "rows": rows}, ensure_ascii=False)
@@ -4001,7 +4002,7 @@ def build_ramadan_umrah():
      '<div class="block" id="faqs"><h2>Ramadan Umrah FAQs</h2>' + faq_html(RAMADAN_FAQS) + '</div></div>')
     ol = "".join(f'<a href="{umrah_url(o)}">{e(o["title"])} <span>→</span></a>' for o in DATA["umrah"])
     aside = f'<aside class="aside">{ctacard("Ramadan Umrah")}<nav class="mini"><h3>Umrah packages</h3><a href="/umrah">All Umrah packages <span>→</span></a><a href="/umrah/14-days-umrah-package">14 days Umrah <span>→</span></a><a href="/umrah/21-days-umrah-package">21 days Umrah <span>→</span></a>{ol}</nav></aside>'
-    content = f'{umrah_form(21)}{umrah_month_cards(ramadan=True)}<div class="layout">{main}{aside}</div>{cta_band("Begin your sacred journey")}'
+    content = f'{umrah_form(21)}{umrah_month_cards(ramadan=True)}{umrah_flyers(ramadan=True)}<div class="layout">{main}{aside}</div>{cta_band("Begin your sacred journey")}'
     ph = pagehead("Umrah 2027", "Ramadan Umrah packages<br>from Islamabad", "Send your preferred Ramadan dates and we check hotels and flights for them. Visa file, hotels, flights and transport arranged from Blue Area, Islamabad.", UMRAH_IMG,
                   alt="Ramadan Umrah – Makkah", actions=f'<a class="btn wa" href="{wa("Hi, I want Ramadan Umrah package details.")}" target="_blank" rel="noopener">💬 Ramadan Umrah on WhatsApp</a>')
     body = shell("/umrah", [("Home", "/"), ("Umrah Packages", "/umrah"), ("Ramadan Umrah", None)], ph, content)
@@ -4099,6 +4100,35 @@ def umrah_rates(r, short):
     room = '<p class="ud-s">Ask us which room type this offer covers.</p>' if r.get("offer") else ""
     return f'<p class="ud-h">Price per person in PKR</p><p class="ux-s">Save PKR {up:,} on our open market rate</p><ul class="ux">{out}</ul>{kids}{room}<p class="ud-s">Rates of {r["rated"]}.</p>'
 
+# Owner's own Umrah flyers (Al-Arbab-Umrah-Packages-RED.pdf, 28 Dec 2026). [file, caption, last departure, days, ramadan, height of the 480px picture]
+UMRAH_FLYERS = [
+    ["fly-jinnah-islamabad-21-days-jan", "21 days, Fly Jinnah from Islamabad, 1 to 11 January", "2027-01-11", 21, False, 911],
+    ["airsial-islamabad-21-days-jan", "21 days, AirSial from Islamabad, 2 and 3 January", "2027-01-03", 21, False, 876],
+    ["airsial-islamabad-14-days-jan", "14 days, AirSial from Islamabad, 2 and 7 January", "2027-01-07", 14, False, 876],
+    ["qatar-airways-peshawar-21-days-jan", "21 days, Qatar Airways from Peshawar via Doha, 5 and 6 January", "2027-01-06", 21, False, 876],
+    ["pia-peshawar-21-days-jan", "21 days, PIA from Peshawar, 4 and 11 January", "2027-01-11", 21, False, 876],
+    ["saudia-peshawar-21-days-jan", "21 days, Saudia from Peshawar, 13 January", "2027-01-13", 21, False, 876],
+    ["ramadan-21-days-1-feb", "Ramadan, 21 days, Fly Jinnah, 1 to 4 February", "2027-02-04", 21, True, 667],
+    ["ramadan-21-days-5-feb", "Ramadan, 21 days, Fly Jinnah, 5 to 8 February", "2027-02-08", 21, True, 667],
+    ["ramadan-28-days-8-feb", "Ramadan, 28 days, Fly Jinnah, 8 February to 8 March", "2027-02-08", 28, True, 667],
+    ["ramadan-21-days-12-feb", "Ramadan, 21 days, Fly Jinnah, 12 to 15 February", "2027-02-15", 21, True, 667],
+    ["ramadan-21-days-17-feb", "Ramadan, 21 days, Fly Jinnah, 17 to 21 February", "2027-02-21", 21, True, 667],
+    ["ramadan-21-days-22-feb", "Ramadan, 21 days, Fly Jinnah, 22 to 28 February", "2027-02-28", 21, True, 667]]
+
+def umrah_flyers(days=None, ramadan=None):
+    """Flyer gallery. Passed flyers drop out at build time and in the browser (app.js, figure.fly). The share link is api.whatsapp.com, so it is not counted as a whatsapp_click lead."""
+    import datetime as _dt
+    today = _dt.date.today().isoformat()
+    out = ""
+    for n, cap, last, d, ram, h in UMRAH_FLYERS:
+        if last <= today or (days and d != days) or (ramadan is not None and ram != ramadan): continue
+        src, big = f"/assets/umrah/flyers/{n}.webp", f"/assets/umrah/flyers/{n}.jpg"
+        share = "https://api.whatsapp.com/send?text=" + quote(f"{cap}. AL ARBAB Travel and Tours Umrah package: {BASE}{big}")
+        out += (f'<figure class="fly" data-dep="{last}"><a href="{big}" target="_blank" rel="noopener"><img src="{src}" width="480" height="{h}" loading="lazy" decoding="async" alt="AL ARBAB Umrah package flyer: {e(cap)}, rates per person in PKR"></a>'
+                f'<figcaption>{e(cap)}</figcaption><p><a class="fly-b" href="{big}" target="_blank" rel="noopener" download>Save flyer</a><a class="fly-b fly-s" href="{share}" target="_blank" rel="noopener">Share on WhatsApp</a></p></figure>')
+    if not out: return ""
+    return (f'<section class="sec" id="flyers"><h2>{"Ramadan Umrah flyers" if ramadan else "Latest Umrah package flyers"}</h2><p class="lead">Our newest package flyers with rates per person. Tap a flyer to see it full size, save it, or share it with your family on WhatsApp.</p><div class="flys">{out}</div></section>')
+
 def umrah_month_cards(days=None, ramadan=None):
     """Departures from site-data.json "umrah_monthly" (docs/umrah-monthly-template.md), with rates where the row has them.
     Passed dates drop out at build time and again in the browser (app.js, data-dep)."""
@@ -4148,7 +4178,7 @@ def build_umrah_stays():
 {umrah_sources_block("Check the official rules")}
 <div class="block"><h2>{d} days Umrah FAQs</h2>{faq_html(faqs)}</div></div>'''
         ol = f'<a href="{o["url"]}">{o["d"]} days Umrah package <span>→</span></a>' + "".join(f'<a href="{umrah_url(u)}">{e(u["title"])} <span>→</span></a>' for u in DATA["umrah"]) + '<a href="/umrah/ramadan-umrah">Ramadan Umrah <span>→</span></a>'
-        content = f'{umrah_form(d)}{umrah_month_cards(d)}<div class="layout">{main}<aside class="aside">{ctacard(f"{d} days Umrah")}<nav class="mini"><h3>Other Umrah packages</h3><a href="/umrah">All Umrah packages <span>→</span></a>{ol}</nav></aside></div>{cta_band("Begin your sacred journey")}'
+        content = f'{umrah_form(d)}{umrah_month_cards(d)}{umrah_flyers(d)}<div class="layout">{main}<aside class="aside">{ctacard(f"{d} days Umrah")}<nav class="mini"><h3>Other Umrah packages</h3><a href="/umrah">All Umrah packages <span>→</span></a>{ol}</nav></aside></div>{cta_band("Begin your sacred journey")}'
         ph = pagehead("Umrah packages", f"{d} days Umrah package<br>from Islamabad", "New packages every month at affordable rates: flights, Makkah and Madinah hotels, transport and Umrah visa file.", UMRAH_IMG, alt=f"{d} days Umrah package – Makkah",
                       actions=f'<a class="btn wa" href="{wa(f"Hi, please send your {d} days Umrah packages.")}" target="_blank" rel="noopener">💬 Ask for this month\'s price</a><a class="btn light" href="#umrah-form">Fill in the Umrah form</a>')
         body = shell("/umrah", [("Home", "/"), ("Umrah Packages", "/umrah"), (f"{d} Days Umrah", None)], ph, content)
@@ -4172,7 +4202,7 @@ def build_umrah():
                    'transport and Umrah visa file preparation. Visa and health rules are set by the Saudi authorities, see the '
                    '<a class="link" href="https://haj.gov.sa/ur/Umrah" target="_blank" rel="noopener nofollow">official Saudi Umrah website</a>, and they decide every visa.</p>'
                    f'<p>Send your dates and group size on <a class="link" href="{wa("Hi, I want Umrah package details.")}" target="_blank" rel="noopener">WhatsApp</a> for today’s price.</p></div></section>\n')
-    content = umrah_form() + quick_umrah + sec("14 days and 21 days Umrah packages", "We prepare new packages every month at affordable rates. Pick a length, then your month.", umrah_stay_cards(), "stays") + umrah_month_cards() + f'''<section class="sec reveal"><div class="umrah"><div class="t"><span class="eyebrow">Spiritual journey</span><h2 class="qh">"Perform Umrah and Hajj, as they remove poverty and sins…"</h2><p>— Prophet Muhammad (PBUH). From budget-friendly economy stays to premium 5-star luxury experiences — we arrange your hotels, flights and Umrah visa file.</p></div><div class="pic">{picture(UMRAH_IMG, "Umrah packages from Pakistan 2026 – Makkah", 1000, 667, "(max-width:1000px) 100vw, 560px")}</div></div></section>
+    content = umrah_form() + quick_umrah + sec("14 days and 21 days Umrah packages", "We prepare new packages every month at affordable rates. Pick a length, then your month.", umrah_stay_cards(), "stays") + umrah_month_cards() + umrah_flyers() + f'''<section class="sec reveal"><div class="umrah"><div class="t"><span class="eyebrow">Spiritual journey</span><h2 class="qh">"Perform Umrah and Hajj, as they remove poverty and sins…"</h2><p>— Prophet Muhammad (PBUH). From budget-friendly economy stays to premium 5-star luxury experiences — we arrange your hotels, flights and Umrah visa file.</p></div><div class="pic">{picture(UMRAH_IMG, "Umrah packages from Pakistan 2026 – Makkah", 1000, 667, "(max-width:1000px) 100vw, 560px")}</div></div></section>
 {sec("Choose the package that fits your journey", "Pre-designed packages and fully customizable options to suit your preferences.", f'<div class="plns">{pk}</div>', "packages")}
 {sec("What we arrange for your Umrah", f"{NAME} is a DTS-licensed travel agency in Blue Area, Islamabad. We arrange Umrah packages, hotels and flights, and we prepare your Umrah visa file.", f'<div class="grid g4">{ph_}</div>')}
 <section class="sec reveal"><div class="band"><div><h2>Customized Umrah planning</h2><p>Build your own itinerary: choose your hotels in Makkah &amp; Madinah, private GMC or luxury bus transport, flexible stays of 7, 10, 15 or 30 days, as a group or private family package.</p></div><div><a class="btn wa" href="{wa("Hi, I would like a custom Umrah quote.")}" target="_blank" rel="noopener">Request custom quote</a></div></div></section>
